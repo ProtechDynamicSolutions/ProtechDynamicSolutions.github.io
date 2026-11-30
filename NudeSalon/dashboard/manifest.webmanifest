@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "nude. desk",
+  "short_name": "nude. desk",
+  "description": "Diary, floor, check-ins and reports for nude.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#4a3530",
+  "theme_color": "#4a3530",
+  "icons": [
+    {
+      "src": "../desk-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../desk-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../desk-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
