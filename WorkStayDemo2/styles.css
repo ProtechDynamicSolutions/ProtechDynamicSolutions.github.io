@@ -41,7 +41,7 @@ h1,h2{font-family:var(--dh);font-weight:700;letter-spacing:-.035em;line-height:1
 .logo{display:block;flex:none}
 .logo img{height:42px;width:auto}
 .nv{display:flex;gap:30px;margin-left:auto;font-size:15.5px;font-weight:600}
-.nv a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nv a{text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
 .nv a:hover{border-color:var(--green)}
 .hd-r{display:flex;align-items:center;gap:18px}
 .tel{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}
@@ -438,7 +438,9 @@ dialog.lb::backdrop{background:rgba(6,14,28,.88)}
 }
 h1,h2{font-weight:800;letter-spacing:-.028em}
 .logo img{height:70px}
-.hd .wrap{height:102px}
+.hd .wrap{height:102px;gap:22px}
+.nv{gap:24px}
+@media (max-width:1280px){.tel span{display:none}.tel{width:44px;height:44px;border:1.5px solid var(--line-2);border-radius:50%;justify-content:center;font-size:18px}}
 html{scroll-padding-top:114px}
 .hero-card h1 em{font-style:normal;color:#B8860B}
 .usp i,.inc i,.fl i,.q-contact i,.sr .f i{color:var(--acc-light)}
