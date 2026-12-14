@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Penguin | Your site now and proposed</title>
+<meta name="theme-color" content="#0b0b0c">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23e3051b' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e3051b'/%3E%3C/svg%3E">
+<style>
+:root{--red:#e3051b;--red-2:#ff2a3d;--ink:#0b0b0c;--ink-2:#141416;--ink-3:#1d1d21;--bone:#f4f1ec;--mute:#9a978f;--line:rgba(244,241,236,.12);
+  --display:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--pad:clamp(16px,4vw,56px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--bone);font-family:var(--display);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--mute)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.red{color:var(--red)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+header img{height:40px;width:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-weight:700;font-stretch:110%;font-size:15px;background:var(--red);color:#fff;transition:background .25s,transform .25s var(--ease);white-space:nowrap}
+.btn:hover{background:var(--red-2);transform:translateY(-2px)}
+.intro{padding:clamp(56px,9vw,120px) 0 clamp(30px,4vw,50px)}
+h1{font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;font-size:clamp(44px,8vw,120px);margin:18px 0 24px}
+.intro p{max-width:620px;color:#cfcbc3;font-size:clamp(17px,1.6vw,20px)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-bottom:22px;position:sticky;top:72px;z-index:10;background:var(--ink);padding:14px 0}
+.tabs,.dev{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.dev button{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;transition:all .25s}
+.tabs button:hover,.dev button:hover{border-color:var(--bone)}
+.tabs button.on,.dev button.on{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.dev{background:var(--ink-3);border-radius:999px;padding:4px;gap:4px}
+.dev button{border:0;padding:8px 16px}
+
+/* slider */
+.cmp{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1440/900;background:var(--ink-3);border:1px solid var(--line);cursor:ew-resize;user-select:none;touch-action:pan-y;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.cmp .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--red);transform:translateX(-1px);box-shadow:0 0 20px rgba(227,5,27,.6)}
+.cmp .knob{position:absolute;top:50%;left:var(--x);width:56px;height:56px;border-radius:50%;background:var(--red);transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);font-weight:900;font-size:18px;letter-spacing:-2px}
+.cmp .lbl{position:absolute;bottom:16px;padding:7px 13px;border-radius:999px;background:rgba(11,11,12,.75);backdrop-filter:blur(8px)}
+.cmp .lbl.l{left:16px}.cmp .lbl.r{right:16px;background:var(--red);color:#fff}
+.hint{color:var(--mute);margin-top:12px;text-align:center}
+
+/* phones */
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);max-width:820px;margin:0 auto}
+.phone{display:flex;flex-direction:column;align-items:center;gap:14px}
+.frame{width:100%;max-width:340px;border-radius:44px;padding:12px;background:#1a1a1e;border:1px solid #2e2e33;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.frame .scr{border-radius:33px;overflow:hidden;aspect-ratio:390/844;background:#000}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tag{padding:7px 13px;border-radius:999px;background:var(--ink-3)}
+.tag.r{background:var(--red);color:#fff}
+
+/* notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 0}
+.note{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--ink-2)}
+.note.r{border-color:rgba(227,5,27,.45);background:linear-gradient(180deg,rgba(227,5,27,.10),rgba(227,5,27,.02))}
+.note h3{font-size:15px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.note h3 i{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.note.r h3 i{background:var(--red);box-shadow:0 0 10px var(--red)}
+.note ul{list-style:none}
+.note li{padding:9px 0;border-top:1px dashed var(--line);color:#d9d5ce;font-size:15.5px}
+.only{border:1px dashed rgba(227,5,27,.5);border-radius:16px;padding:20px 24px;color:#d9d5ce;margin-bottom:22px}
+.only b{color:var(--bone)}
+
+.summary{padding:clamp(70px,9vw,130px) 0}
+.summary h2{font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:.95;font-size:clamp(36px,5.4vw,76px);margin:16px 0 40px}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.win{border-top:2px solid var(--red);padding-top:18px}
+.win h4{font-size:20px;font-weight:800;font-stretch:115%;text-transform:uppercase;margin-bottom:8px}
+.win p{color:var(--mute);font-size:15.5px}
+.cta{margin-top:50px;display:flex;gap:12px;flex-wrap:wrap}
+.btn.ghost{background:transparent;border:1px solid rgba(244,241,236,.35)}
+.btn.ghost:hover{background:var(--bone);color:var(--ink)}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.fade{animation:fd .5s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+@media (max-width:760px){
+  .notes,.wins{grid-template-columns:1fr}
+  .phones{gap:12px}
+  .frame{border-radius:30px;padding:7px}.frame .scr{border-radius:24px}
+  .cmp .knob{width:44px;height:44px;font-size:15px}
+  .bar{position:static;display:block}
+  .dev{display:inline-flex;margin-top:10px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+  .dev{align-self:flex-start}
+  header .wrap{height:64px}header img{height:34px}
+  header .btn{padding:10px 14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html"><img src="img/logo-light.png" alt="Red Penguin" width="568" height="276"></a><a class="btn" href="index.html">Open the new site <span>&rarr;</span></a></div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="mono kicker">Before and after</div>
+    <h1>Your site now.<br><span class="red">Your site next.</span></h1>
+    <p>The same company, the same photos, the same contact details. Drag the red line to compare each page of redpenguin.ie today with the proposed new site, on a laptop and on a phone.</p>
+  </section>
+
+  <div class="bar">
+    <div class="tabs" id="tabs"></div>
+    <div class="dev" id="dev"><button class="on" data-d="desk">Laptop</button><button data-d="phone">Phone</button></div>
+  </div>
+
+  <section id="stage"></section>
+</main>
+
+<section class="summary">
+  <div class="wrap">
+    <div class="mono kicker">What changes</div>
+    <h2>Built to win<br>the <span class="red">enquiry.</span></h2>
+    <div class="wins">
+      <div class="win"><h4>Says it straight away</h4><p>The first screen tells a visitor what you do, how big you go and how to get a quote. Today it shows a photo and the logo.</p></div>
+      <div class="win"><h4>Plan your event</h4><p>A new planner: guest numbers, event type and kit in, a starting kit list out, sent to info@redpenguin.ie in one tap.</p></div>
+      <div class="win"><h4>Your work up front</h4><p>Your real events, filtered by type, with bigger photos. Every one links to its full gallery.</p></div>
+      <div class="win"><h4>Made for phones</h4><p>Plenty of people will look you up on a phone. Every section is laid out for a thumb, with tap-to-call.</p></div>
+      <div class="win"><h4>Plain, tidy copy</h4><p>Short service descriptions with kit tags. The Furniture Hire section no longer repeats the Drapes text.</p></div>
+      <div class="win"><h4>Same addresses</h4><p>Same domain, same email, same phone. Old gallery pages can keep their links.</p></div>
+    </div>
+    <div class="cta"><a class="btn" href="index.html">Open the new site <span>&rarr;</span></a><a class="btn ghost" href="index.html#plan">Try the event planner</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Concept demo for Red Penguin. Photos and logo are Red Penguin's own. "Now" screenshots taken from redpenguin.ie on 14 December 2026.</div></footer>
+
+<script>
+const PAGES = [
+  {k:'home', t:'Home',
+    now:['A large photo with the logo in a circle', 'Nothing yet about what you do or for whom', 'Services, work and contact are all further down or on other pages'],
+    next:['Says what you do and for how many guests, in big type', 'Your real events rotate behind moving stage lights', 'Two buttons on the first screen: plan your event, see the work']},
+  {k:'services', t:'Services',
+    now:['A services banner over the van photo', 'Long paragraphs with emoji', 'Furniture Hire repeats the Drapes text word for word'],
+    next:['Seven services as big rows that open on a tap', 'Short copy plus kit tags (stage decks, radio mics, truss...)', 'A real photo for each service, following the mouse on a laptop']},
+  {k:'about', t:'About',
+    now:['A short history and a wall of client logos', 'No sense of how a job runs'],
+    next:['The same story, told plainly ("from a napkin to a finished night")', 'Four steps: the call, the plan, the build, the clear', 'The kit brands you trust, and a scrolling client list']},
+  {k:'portfolio', t:'Work',
+    now:['Two-column photo grid', '15 separate gallery pages in the menu'],
+    next:['Bigger photos in a varied grid', 'Filter by type: balls, fashion, festivals, education...', 'Each opens larger, then links to its full gallery']},
+  {k:'contact', t:'Contact',
+    now:['Address, phone and an enquiry form'],
+    next:['A full-width "Let\'s talk" in brand red', 'Tap to call, tap for directions, all socials', 'Form drafts the email with the event details filled in']},
+  {k:'plan', t:'Event planner', only:true,
+    next:['Slide from 5 to 50,000 guests, pick the event and the kit', 'A drawn stage grows to match: truss, lights, PA, screens, crowd', 'Sends a starting kit list to info@redpenguin.ie']},
+];
+let page = 'home', dev = 'desk';
+const tabs = document.getElementById('tabs'), stage = document.getElementById('stage');
+PAGES.forEach(p => { const b = document.createElement('button'); b.textContent = p.t; b.dataset.k = p.k; b.onclick = () => { page = p.k; draw(); }; tabs.append(b); });
+document.querySelectorAll('#dev button').forEach(b => b.onclick = () => { dev = b.dataset.d; draw(); });
+const B = n => `compare/before/${n}-${dev}.jpg`, A = n => `compare/after/${n}-${dev}.jpg`;
+const list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+
+function draw(){
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === page));
+  document.querySelectorAll('#dev button').forEach(b => b.classList.toggle('on', b.dataset.d === dev));
+  const p = PAGES.find(x => x.k === page);
+  let h = '';
+  if (p.only) {
+    h += `<div class="only"><b>New.</b> There is nothing like this on the current site.</div>`;
+    h += dev === 'desk'
+      ? `<div class="cmp" style="cursor:default"><img src="${A(p.k)}" alt="Proposed ${p.t}"><span class="lbl r mono">Proposed</span></div>`
+      : `<div class="phones" style="grid-template-columns:1fr;max-width:340px"><div class="phone"><div class="frame"><div class="scr"><img src="${A(p.k)}" alt="Proposed ${p.t} on a phone"></div></div><span class="tag r mono">Proposed</span></div></div>`;
+    h += `<div class="notes"><div class="note r" style="grid-column:1/-1"><h3><i></i>Proposed</h3>${list(p.next)}</div></div>`;
+  } else {
+    h += dev === 'desk'
+      ? `<div class="cmp" id="cmp"><img src="${A(p.k)}" alt="Proposed ${p.t}"><img class="before" src="${B(p.k)}" alt="Current ${p.t}"><span class="line"></span><span class="knob"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span><span class="lbl l mono">Now</span><span class="lbl r mono">Proposed</span></div><p class="hint mono">Drag the red line</p>`
+      : `<div class="phones"><div class="phone"><div class="frame"><div class="scr"><img src="${B(p.k)}" alt="Current ${p.t} on a phone"></div></div><span class="tag mono">Now</span></div><div class="phone"><div class="frame"><div class="scr"><img src="${A(p.k)}" alt="Proposed ${p.t} on a phone"></div></div><span class="tag r mono">Proposed</span></div></div>`;
+    h += `<div class="notes"><div class="note"><h3><i></i>Now</h3>${list(p.now)}</div><div class="note r"><h3><i></i>Proposed</h3>${list(p.next)}</div></div>`;
+  }
+  stage.innerHTML = h; stage.classList.remove('fade'); void stage.offsetWidth; stage.classList.add('fade');
+  const c = document.getElementById('cmp');
+  if (c) {
+    const set = x => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
+    let drag = false;
+    c.addEventListener('pointerdown', e => { drag = true; c.setPointerCapture(e.pointerId); set(e.clientX); });
+    c.addEventListener('pointermove', e => { if (drag) set(e.clientX); });
+    c.addEventListener('pointerup', () => drag = false);
+    c.addEventListener('pointercancel', () => drag = false);
+    // a small nudge so people see it moves
+    let t0 = null; const anim = t => { if (!t0) t0 = t; const p = Math.min(1, (t - t0) / 1400); c.style.setProperty('--x', (50 + Math.sin(p * Math.PI * 2) * 18 * (1 - p)) + '%'); if (p < 1 && !drag) requestAnimationFrame(anim); };
+    requestAnimationFrame(anim);
+  }
+}
+draw();
+</script>
+</body>
+</html>

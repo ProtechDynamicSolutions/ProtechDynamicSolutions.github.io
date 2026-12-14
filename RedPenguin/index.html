@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Red Penguin | Event Production, Staging, Sound and Lighting | Cork</title>
+<meta name="description" content="Staging, sound, lighting, seating and drape for events of 5 to 50,000 guests. Cork-based event production with 20+ years on the job.">
+<meta name="theme-color" content="#0b0b0c">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23e3051b' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e3051b'/%3E%3C/svg%3E">
+<style>
+:root{
+  --red:#e3051b; --red-2:#ff2a3d; --ink:#0b0b0c; --ink-2:#141416; --ink-3:#1d1d21;
+  --bone:#f4f1ec; --mute:#9a978f; --line:rgba(244,241,236,.12);
+  --display:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(16px,4vw,56px); --max:1320px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font-family:var(--display);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--red);color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--mute)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+h1,h2,h3{font-weight:900;font-stretch:118%;line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-size:clamp(40px,7.4vw,112px)}
+.red{color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;font-weight:700;font-stretch:110%;font-size:15px;letter-spacing:.02em;transition:transform .3s var(--ease),background .3s,color .3s}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-2);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(244,241,236,.35)}
+.btn-ghost:hover{background:var(--bone);color:var(--ink)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* demo ribbon */
+.demo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:rgba(11,11,12,.86);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--mute);white-space:nowrap}
+.demo b{color:var(--bone);font-weight:600}
+.demo:hover{border-color:var(--red);color:var(--bone)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,11,12,.78);backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo{display:flex;align-items:center;transition:transform .4s var(--ease)}
+.logo:hover{transform:rotate(-3deg) scale(1.04)}
+.logo img{height:46px;width:auto;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+.links{display:flex;gap:30px;font-weight:600;font-size:15px}
+.links a{position:relative;opacity:.85;transition:opacity .2s}
+.links a:hover{opacity:1}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--red);transition:right .35s var(--ease)}
+.links a:hover::after{right:0}
+.nav .btn{padding:12px 20px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:var(--bone);transition:transform .3s,top .3s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:26px}
+.open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
+.open .burger span:nth-child(2){top:22px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:45;background:var(--ink);padding:110px var(--pad) 40px;display:flex;flex-direction:column;gap:6px;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .6s var(--ease)}
+.open .drawer{clip-path:circle(150% at calc(100% - 40px) 40px)}
+.drawer a{font-size:44px;font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:1.1}
+.drawer a:hover{color:var(--red)}
+.drawer .mono{margin-top:auto;color:var(--mute);line-height:2}
+
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-3}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:saturate(1.1) contrast(1.05)}
+.slide.on img{animation:kb 9s linear forwards}
+@keyframes kb{to{transform:scale(1)}}
+.shade{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(ellipse at 50% 120%,rgba(227,5,27,.35),transparent 60%),
+  linear-gradient(180deg,rgba(11,11,12,.75) 0%,rgba(11,11,12,.25) 35%,rgba(11,11,12,.55) 70%,var(--ink) 100%)}
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 280px at var(--mx,50%) var(--my,40%),transparent 0,rgba(11,11,12,.0) 40%,rgba(11,11,12,.45) 100%);transition:background .1s}
+.beams{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
+.beam{position:absolute;top:-10%;width:34vw;height:130%;transform-origin:50% 0;filter:blur(18px);opacity:.55;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 85%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%)}
+.beam.r{background:linear-gradient(180deg,rgba(255,40,60,.85),rgba(255,40,60,0) 85%)}
+.beam:nth-child(1){left:2%;animation:sweep 7s ease-in-out infinite alternate}
+.beam:nth-child(2){left:33%;animation:sweep 9s ease-in-out -3s infinite alternate-reverse}
+.beam:nth-child(3){left:64%;animation:sweep 8s ease-in-out -5s infinite alternate}
+@keyframes sweep{0%{transform:rotate(-24deg)}100%{transform:rotate(22deg)}}
+.hero .wrap{min-height:max(100svh,560px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:118px;padding-bottom:clamp(70px,10vh,120px)}
+.hero h1{font-size:clamp(46px,min(11.2vw,15vh),184px);max-width:12ch;margin-top:14px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:34px;opacity:0;animation:fade 1s .7s forwards}
+@keyframes fade{to{opacity:1}}
+.hero-foot p{max-width:440px;font-size:18px;color:#d9d5ce}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.now{position:absolute;right:var(--pad);top:110px;text-align:right;color:var(--mute);line-height:1.9}
+.now b{display:block;color:var(--bone);font-family:var(--display);font-size:15px;letter-spacing:0;text-transform:none;font-weight:700}
+.dots{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.dots i{width:22px;height:3px;background:rgba(244,241,236,.25);position:relative;overflow:hidden}
+.dots i.on::after{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;animation:bar 6s linear forwards}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--ink)}
+.marq-track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq span{font-size:clamp(22px,3vw,38px);font-weight:800;font-stretch:115%;text-transform:uppercase;padding:0 28px;white-space:nowrap;color:rgba(244,241,236,.4);transition:color .3s}
+.marq span:hover{color:var(--bone)}
+.marq span::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-left:56px;vertical-align:middle}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(90px,13vw,170px) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(40px,6vw,80px)}
+.sec-head p{max-width:420px;color:#c9c5bd}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat{padding:36px 24px 32px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat+.stat{padding-left:24px}
+.stat .n{font-size:clamp(44px,6vw,92px);font-weight:900;font-stretch:120%;line-height:1;letter-spacing:-.03em}
+.stat .n sup{font-size:.4em;color:var(--red);vertical-align:top;margin-left:4px}
+.stat p{margin-top:10px;color:var(--mute);font-size:15px;max-width:22ch}
+
+/* services */
+.svc-list{border-top:1px solid var(--line)}
+.svc{border-bottom:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:26px 0;width:100%;text-align:left}
+.svc-row .no{color:var(--mute)}
+.svc-row h3{font-size:clamp(30px,5.2vw,78px);transition:color .35s,transform .45s var(--ease);transform-origin:left}
+.svc-row .plus{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.svc-row .plus::before,.svc-row .plus::after{content:"";position:absolute;width:16px;height:2px;background:var(--bone)}
+.svc-row .plus::after{transform:rotate(90deg);transition:transform .4s var(--ease)}
+.svc-row .plus{position:relative}
+.svc:hover h3{color:var(--red);transform:translateX(12px)}
+.svc.open .plus{background:var(--red);border-color:var(--red)}
+.svc.open .plus::after{transform:rotate(0)}
+.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.svc.open .svc-body{grid-template-rows:1fr}
+.svc-body>div{overflow:hidden}
+.svc-inner{display:grid;grid-template-columns:70px 1fr 1fr;gap:20px;padding:0 0 34px}
+.svc-inner p{color:#cfcbc3;max-width:56ch}
+.svc-inner ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.svc-inner li{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:#d9d5ce}
+.svc-inner .m-img{display:none}
+.float{position:fixed;left:0;top:0;width:340px;aspect-ratio:4/3;z-index:30;pointer-events:none;border-radius:14px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.7) rotate(-4deg);transition:opacity .3s,transform .4s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.float.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.float img{width:100%;height:100%;object-fit:cover}
+
+/* work */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;transition:all .25s}
+.chip:hover{border-color:var(--bone)}
+.chip.on{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{position:relative;border-radius:16px;overflow:hidden;background:var(--ink-3);cursor:pointer;grid-column:span 4;aspect-ratio:4/5;transition:opacity .4s,transform .5s var(--ease)}
+.card.w{grid-column:span 8;aspect-ratio:16/10}
+.card.f{grid-column:span 12;aspect-ratio:21/8}
+.card.hide{display:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+.card:hover img{transform:scale(1.06);filter:saturate(1.2)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,11,12,.9))}
+.card .cap{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.card h3{font-size:clamp(22px,2.2vw,32px);line-height:1}
+.card .mono{color:#d9d5ce;margin-top:8px;display:block}
+.card .go{flex:none;width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;transform:scale(0) rotate(-45deg);transition:transform .45s var(--ease)}
+.card:hover .go{transform:none}
+.tag{position:absolute;top:18px;left:18px;z-index:2;background:rgba(11,11,12,.6);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px}
+.more-work{margin-top:46px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--mute)}
+.more-work a{color:var(--bone);border-bottom:1px solid rgba(244,241,236,.25);transition:border-color .2s,color .2s}
+.more-work a:hover{color:var(--red);border-color:var(--red)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(5,5,6,.94);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb-box{width:min(1100px,100%);display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;transform:translateY(20px);transition:transform .5s var(--ease)}
+.lb.on .lb-box{transform:none}
+.lb-box img{width:100%;border-radius:14px;max-height:78vh;object-fit:cover}
+.lb-box h3{font-size:clamp(32px,4vw,56px);margin:14px 0 18px}
+.lb-box p{color:#cfcbc3;margin-bottom:24px}
+.lb-x{position:absolute;top:20px;right:20px;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);font-size:26px;line-height:1}
+.lb-x:hover{background:var(--red);border-color:var(--red)}
+
+/* planner */
+.plan{background:var(--ink-2);border-block:1px solid var(--line)}
+.plan-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.stage{position:sticky;top:100px;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#26262c,#0d0d0f 70%);border:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:auto;aspect-ratio:800/460}
+.stage-meta{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--line);color:var(--mute)}
+.stage-meta b{color:var(--bone)}
+.ctrl{margin-bottom:30px}
+.ctrl label.mono{display:block;color:var(--mute);margin-bottom:12px}
+.guests{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.guests output{font-size:clamp(48px,6vw,80px);font-weight:900;font-stretch:120%;line-height:1;letter-spacing:-.03em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p,40%),rgba(244,241,236,.15) var(--p,40%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--bone);border:6px solid var(--red);cursor:grab;box-shadow:0 0 0 6px rgba(227,5,27,.2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bone);border:6px solid var(--red);cursor:grab}
+.scale{display:flex;justify-content:space-between;color:var(--mute);margin-top:10px}
+.tog{display:flex;flex-wrap:wrap;gap:8px}
+.tog button{border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:9px;transition:all .25s}
+.tog button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--mute);transition:all .25s}
+.tog button.on{border-color:var(--red);background:rgba(227,5,27,.12)}
+.tog button.on::before{background:var(--red);border-color:var(--red);box-shadow:0 0 10px var(--red)}
+.kit{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:22px;background:var(--ink)}
+.kit h4{font-size:15px;font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;display:flex;justify-content:space-between}
+.kit ul{list-style:none}
+.kit li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+.kit li span:last-child{color:#d9d5ce;text-align:right}
+.kit .note{color:var(--mute);font-size:13px;margin-top:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+input:not([type=range]),textarea,select{font:inherit;font-size:16px;color:var(--bone);background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s;width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--red)}
+textarea{min-height:110px;resize:vertical}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.about-imgs{position:relative;aspect-ratio:1/1.05}
+.about-imgs img{position:absolute;border-radius:16px;object-fit:cover;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.about-imgs img:first-child{inset:0 22% 18% 0;width:78%;height:82%}
+.about-imgs img:last-child{right:0;bottom:0;width:52%;height:56%;border:6px solid var(--ink)}
+.about-imgs .badge{position:absolute;left:46%;top:58%;width:120px;height:120px;border-radius:50%;background:var(--red);display:grid;place-items:center;text-align:center;z-index:2;animation:spin 18s linear infinite}
+.badge svg{width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about-copy h2{font-size:clamp(40px,5.6vw,84px);margin:18px 0 28px}
+.about-copy p{color:#cfcbc3;margin-bottom:18px;max-width:52ch}
+.about-copy .big{font-size:clamp(20px,2vw,26px);color:var(--bone);line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(60px,8vw,110px)}
+.step{border-top:2px solid var(--line);padding-top:20px;transition:border-color .4s}
+.step:hover{border-color:var(--red)}
+.step .mono{color:var(--red)}
+.step h4{font-size:22px;font-weight:800;font-stretch:115%;text-transform:uppercase;margin:10px 0 8px}
+.step p{color:var(--mute);font-size:15px}
+.brands{margin-top:clamp(60px,8vw,100px);display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;color:rgba(244,241,236,.45);font-weight:800;font-stretch:110%;font-size:20px}
+.brands .mono{color:var(--mute);font-weight:400;width:100%;margin-bottom:6px}
+
+/* contact */
+.contact{background:var(--red);color:#fff;overflow:hidden}
+.contact .huge{font-size:clamp(70px,17vw,280px);font-weight:900;font-stretch:125%;line-height:.82;letter-spacing:-.04em;text-transform:uppercase}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,80px);margin-top:clamp(40px,6vw,80px)}
+.contact .info a,.contact .info div{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.3;margin-bottom:22px}
+.contact .info .mono{font-size:12px;font-weight:400;opacity:.8;margin-bottom:6px}
+.contact .info a:hover{text-decoration:underline;text-underline-offset:6px}
+.contact input,.contact textarea{background:rgba(0,0,0,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.contact input::placeholder,.contact textarea::placeholder{color:rgba(255,255,255,.7)}
+.contact input:focus,.contact textarea:focus{border-color:#fff}
+.contact .field span{color:rgba(255,255,255,.85)}
+.contact .btn{background:var(--ink);color:#fff}
+.contact .btn:hover{background:#000;transform:translateY(-2px)}
+.sent{margin-top:14px;font-size:15px;min-height:1.4em}
+
+footer{padding:50px 0 90px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:var(--bone)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .links,.nav .btn-red{display:none}
+  .burger{display:block}
+  .plan-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .stage{position:relative;top:0}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3){padding-left:0;border-top:1px solid var(--line)}
+  .stat:nth-child(4){border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .card,.card.w{grid-column:span 6;aspect-ratio:4/5}
+  .card.f{grid-column:span 12;aspect-ratio:16/9}
+  .lb-box{grid-template-columns:1fr}
+  .float{display:none}
+  .svc-inner .m-img{display:block;grid-column:1/-1;border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .now{display:none}
+  .hero .kicker{font-size:10.5px;letter-spacing:.08em;gap:8px}
+  .hero-foot p{font-size:16px}
+  .card,.card.w,.card.f{grid-column:span 12;aspect-ratio:4/4.4}
+  .svc-row{grid-template-columns:36px 1fr auto;gap:12px;padding:20px 0}
+  .svc-row .plus{width:42px;height:42px}
+  .svc-inner{grid-template-columns:1fr;gap:16px}
+  .svc-inner>.sp{display:none}
+  .fields{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .stat{padding:26px 14px 24px 0}
+  .stat+.stat{padding-left:14px}
+  .stat:nth-child(3){padding-left:0}
+  .logo img{height:38px}
+  .demo{font-size:10px;letter-spacing:.08em;padding:7px 12px}
+  .about-imgs .badge{width:92px;height:92px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Red Penguin home"><img id="logoImg" alt="Red Penguin" src="img/logo-light.png" width="568" height="276"></a>
+    <nav class="links" aria-label="Main">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#plan">Plan &amp; hire</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a href="#plan" class="btn btn-red">Plan your event <span class="arr">&rarr;</span></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="#work">Work</a><a href="#services">Services</a><a href="#plan">Plan &amp; hire</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <div class="mono">info@redpenguin.ie<br>(021) 431 8480<br>Monahan Road, Cork</div>
+</div>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="slides" id="slides"></div>
+  <div class="shade"></div>
+  <div class="beams" aria-hidden="true"><div class="beam"></div><div class="beam r"></div><div class="beam"></div></div>
+  <div class="spot" id="spot"></div>
+  <div class="now mono" id="now">Now showing<b id="nowT"></b><span id="nowV"></span><div class="dots" id="dots"></div></div>
+  <div class="wrap">
+    <div class="mono kicker">Event production &middot; Cork &middot; 20+ years</div>
+    <h1><span class="ln"><span>From 5</span></span><span class="ln"><span>guests to</span></span><span class="ln"><span class="red">50,000.</span></span></h1>
+    <div class="hero-foot">
+      <p>Staging, sound, lighting, seating and drape. Built, run and taken away by one crew, out of our own warehouse in Cork.</p>
+      <div class="hero-ctas">
+        <a href="#plan" class="btn btn-red">Plan your event <span class="arr">&rarr;</span></a>
+        <a href="#work" class="btn btn-ghost">See the work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-label="Some of our clients"><div class="marq-track" id="marq"></div></div>
+
+<section class="sec" id="intro">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>We geek out<br>on <span class="red">set-ups.</span></h2>
+      <p>A rough idea scribbled on a napkin in, a polished night out. Balls, concerts, graduations, fashion shows, expos and festivals across Ireland.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><div class="n" data-to="20">0<sup>+</sup></div><p>years building events</p></div>
+      <div class="stat"><div class="n" data-to="50000" data-fmt>0</div><p>guests, the top of our range</p></div>
+      <div class="stat"><div class="n" data-to="20000" data-fmt>0</div><p>seats supplied for one event</p></div>
+      <div class="stat"><div class="n" data-to="15">0</div><p>guests, our smallest seated set-up</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="mono kicker">What we do</div><h2 style="margin-top:18px">Services</h2></div>
+      <p>Full production or dry hire. Pick what you need. We deliver, set up, run it on the night and take it all away.</p>
+    </div>
+    <div class="svc-list" id="svcList"></div>
+  </div>
+  <div class="float" id="float"><img alt=""></div>
+</section>
+
+<section class="sec" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="mono kicker">Selected work</div><h2 style="margin-top:18px">Nights<br>we built</h2></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more-work rv" id="moreWork"><span class="mono">More galleries</span></div>
+  </div>
+</section>
+
+<section class="sec plan" id="plan">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="mono kicker">Plan &amp; hire</div><h2 style="margin-top:18px">Build your<br><span class="red">event.</span></h2></div>
+      <p>Slide to your guest count and pick the kit. You get a starting list to send us. We come back with a quote and a site visit if you need one.</p>
+    </div>
+    <div class="plan-grid">
+      <div class="stage rv">
+        <svg id="stageSvg" viewBox="0 0 800 460" role="img" aria-label="Preview of your stage set-up"></svg>
+        <div class="stage-meta mono"><span>Live preview</span><span><b id="metaG">500</b> guests &middot; <b id="metaT">Ball / gala</b></span></div>
+      </div>
+      <div class="rv">
+        <div class="ctrl">
+          <label class="mono" for="gRange">How many guests?</label>
+          <div class="guests"><output id="gOut">500</output><span class="mono" style="color:var(--mute)">guests</span></div>
+          <input type="range" id="gRange" min="0" max="1000" value="540" aria-label="Guests">
+          <div class="scale mono"><span>5</span><span>500</span><span>5,000</span><span>50,000</span></div>
+        </div>
+        <div class="ctrl">
+          <label class="mono">What kind of event?</label>
+          <div class="tog" id="typeTog" data-single></div>
+        </div>
+        <div class="ctrl">
+          <label class="mono">Where?</label>
+          <div class="tog" id="whereTog" data-single></div>
+        </div>
+        <div class="ctrl">
+          <label class="mono">What do you need?</label>
+          <div class="tog" id="kitTog"></div>
+        </div>
+        <div class="kit">
+          <h4><span>Your starting kit</span><span class="red mono" style="font-size:11px">Rough guide</span></h4>
+          <ul id="kitList"></ul>
+          <p class="note">A starting point, not a quote. Venue, power and access all change the answer. We confirm everything before you pay a cent.</p>
+        </div>
+        <form id="planForm">
+          <div class="fields">
+            <label class="field"><span>Your name</span><input name="name" required autocomplete="name"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+            <label class="field"><span>Event date</span><input name="date" type="date"></label>
+            <label class="field"><span>Venue or town</span><input name="venue"></label>
+          </div>
+          <button class="btn btn-red" type="submit">Send this to the team <span class="arr">&rarr;</span></button>
+          <div class="sent mono" id="planSent"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-imgs rv">
+        <img id="ab1" alt="Red Penguin event set-up">
+        <img id="ab2" alt="Red Penguin stage and lighting">
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <text font-family="JetBrains Mono" font-size="10.4" letter-spacing="3" fill="#fff"><textPath href="#circ">RED PENGUIN &middot; CORK &middot; 20+ YEARS &middot; </textPath></text>
+          <circle cx="60" cy="60" r="6" fill="#fff"/></svg>
+        </div>
+      </div>
+      <div class="about-copy rv">
+        <div class="mono kicker">About Red</div>
+        <h2>Don't settle for <span class="red">drab.</span></h2>
+        <p class="big">Red Penguin has spent more than 20 years making events look and sound the way they should.</p>
+        <p>Our designers and technicians take an event from a first idea to a finished night. Everything we use sits in our own Cork warehouse, so we know every stage deck, speaker and light that goes out the door.</p>
+        <p>Want the full service? We plan it, build it, run it and clear it. Want to do it yourself? All of our range is available for dry hire, with set-up advice thrown in.</p>
+        <a href="#contact" class="btn btn-ghost" style="margin-top:10px">Talk to the team <span class="arr">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="mono">01 / Call</span><h4>The napkin</h4><p>Tell us the idea, the venue and the numbers. Rough is fine.</p></div>
+      <div class="step rv"><span class="mono">02 / Plan</span><h4>The plan</h4><p>Site visit, kit list and a clear quote. No surprises on the night.</p></div>
+      <div class="step rv"><span class="mono">03 / Build</span><h4>The build</h4><p>We deliver, rig, sound-check and light it, then run it live.</p></div>
+      <div class="step rv"><span class="mono">04 / Clear</span><h4>The clear</h4><p>Breakdown and collection. You leave the venue as you found it.</p></div>
+    </div>
+    <div class="brands rv"><span class="mono">Kit we trust</span>
+      <span>Allen &amp; Heath</span><span>Midas</span><span>Avolites</span><span>Chauvet</span><span>Prolights</span><span>Sennheiser</span><span>Dynacord</span><span>Blackmagic</span><span>Panasonic</span><span>LG</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="huge rv">Let's<br>talk.</div>
+    <div class="contact-grid">
+      <div class="info rv">
+        <span class="mono">Email</span><a href="mailto:info@redpenguin.ie">info@redpenguin.ie</a>
+        <span class="mono">Phone</span><a href="tel:+353214318480">(021) 431 8480</a>
+        <span class="mono">Warehouse</span><a href="https://www.google.com/maps/search/?api=1&query=Monahan+Road+Business+Park+Cork+T12+X239" target="_blank" rel="noopener">Unit 18, Monahan Road Business Park,<br>Ballintemple, Cork T12 X239</a>
+        <span class="mono">Follow</span>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:18px">
+          <a href="https://www.instagram.com/redpenguincork" target="_blank" rel="noopener" style="margin:0;font-size:18px">Instagram</a>
+          <a href="https://www.facebook.com/redpenguincork/" target="_blank" rel="noopener" style="margin:0;font-size:18px">Facebook</a>
+          <a href="https://www.linkedin.com/company/red-penguincork" target="_blank" rel="noopener" style="margin:0;font-size:18px">LinkedIn</a>
+        </div>
+      </div>
+      <form class="rv" id="contactForm">
+        <div class="fields">
+          <label class="field"><span>First name</span><input name="first" required autocomplete="given-name"></label>
+          <label class="field"><span>Last name</span><input name="last" autocomplete="family-name"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+          <label class="field full"><span>Tell us about the event</span><textarea name="msg" placeholder="Date, venue, guest numbers, what you have in mind"></textarea></label>
+        </div>
+        <button class="btn" type="submit">Send message <span class="arr">&rarr;</span></button>
+        <div class="sent mono" id="contactSent"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Red Penguin. Event production, Cork.</span>
+    <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#plan">Plan &amp; hire</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-x" id="lbX" aria-label="Close">&times;</button>
+  <div class="lb-box"><img id="lbImg" alt=""><div><span class="mono kicker" id="lbTag"></span><h3 id="lbT"></h3><p id="lbP"></p><a class="btn btn-red" id="lbA" target="_blank" rel="noopener">Full gallery <span class="arr">&rarr;</span></a></div></div>
+</div>
+
+<a class="demo mono" href="compare.html"><b>Concept demo</b> &middot; see before &amp; after <span class="red">&rarr;</span></a>
+
+<script>
+/* ---------- content (all from redpenguin.ie) ---------- */
+/* photos and logo are Red Penguin's own, saved from their current site into img/ */
+const img = name => name.includes('.') ? `img/${name}` : `img/${name}.webp`;
+const SITE = 'https://www.redpenguin.ie/';
+const LOGO = 'img/logo.png';
+
+/* plain JPEGs: some browsers refuse the WebP files Wix generates */
+const P = { keanes:'keanes.jpg', arc:'arc.jpg', wonka:'wonka.jpg', ball:'ball.jpg', mtu:'mtu.jpg', indie:'indie.jpg', airport:'airport.jpg', quad:'quad.jpg', about1:'about1.jpg', about2:'about2.jpg' };
+
+const WORK = [
+  {t:'Cork Arc Ball', v:'Clayton Hotel', c:'Balls & galas', p:P.arc, u:'cork-arc-gallery', w:'w'},
+  {t:'Keanes New Collection', v:'Cork City Gaol', c:'Fashion', p:P.keanes, u:'copy-of-live-at-the-marquee-concerts'},
+  {t:"Musgrave's Ball", v:'Musgrave', c:'Balls & galas', p:P.ball, u:'musgraves-ball-gallery'},
+  {t:'Willy Wonka', v:'Musgrave', c:'Corporate', p:P.wonka, u:'beyond-iot-conference'},
+  {t:'MTU Open Day', v:'MTU', c:'Education', p:P.mtu, u:'copy-of-tudor'},
+  {t:"A Summer's Evening on the Quad", v:'UCC', c:'Education', p:P.quad, u:'copy-5-of-an-evening-at-the-quad'},
+  {t:'Independence Festival', v:'Virgin Media Park', c:'Festivals', p:P.indie, u:'indie-festival-gallery', w:'w'},
+  {t:'Christmas at Cork Airport', v:'Cork Airport', c:'Seasonal', p:P.airport, u:'christmas-at-cork-airport', w:'f'},
+];
+const MORE = [
+  ['Live at the Marquee', 'live-at-the-marquee-concerts'],
+  ['Enable Ireland Fire and Ice Ball', 'enable-ireland-fire-and-ice-ball-gallery'],
+  ['STEM South West Careers Expo', 'cork-arc-ball-2023'],
+  ['Eleven Fashion Show', 'eleven-fashion-show'],
+  ['IE Style Fashion Show', 'ie-style-2022'],
+  ['MTU Graduation', 'mtu-graduation-tralee-2022'],
+  ["Musgrave's Apres Ski", 'musgrave-s-apres-ski-gallery'],
+];
+const HERO = [
+  {p:P.arc, t:'Cork Arc Ball', v:'Clayton Hotel, Cork'},
+  {p:P.indie, t:'Independence Festival', v:'Virgin Media Park'},
+  {p:P.ball, t:"Musgrave's Ball", v:'Cork'},
+  {p:P.quad, t:"A Summer's Evening on the Quad", v:'UCC'},
+  {p:P.keanes, t:'Keanes New Collection', v:'Cork City Gaol'},
+];
+const CLIENTS = ['Musgrave','UCC','MTU','Cork Airport','Jaguar Land Rover','Cork City Council','Cork County Council','Enterprise Ireland','Live at the Marquee','Irish Examiner','Dairygold','Teagasc','Echo Live','Aiken Promotions','Enable Ireland'];
+const SERVICES = [
+  {t:'Staging', p:P.indie, d:'A big range of staging in our Cork warehouse. Small risers for intimate nights, extensions to take an existing stage up to concert size, and covered stages for festivals. We deliver, advise on set-up, and collect. All of it is available for dry hire too.', k:['Stage decks','Covered stages','Risers','Stage extensions','Steps and handrails','Dry hire']},
+  {t:'Audio visual', p:P.wonka, d:'Clear sound is what holds an audience, whether it is a product launch, a fashion show or a live band. We supply a full PA for any size of event, with screens, cameras and a tech to run it.', k:['PA systems','Radio mics','Mixing desks','LED and projection','Cameras','Live tech']},
+  {t:'Lighting', p:P.arc, d:'Lighting is easy to get wrong and hard to get right, and it makes or breaks the room. Subtle brand washes or a full statement rig, we stock the fixtures and the people who know how to use them.', k:['Moving heads','Uplighting','Truss','Brand gobos','Haze','Lighting design']},
+  {t:'Seating', p:P.mtu, d:'Conferences, festivals, graduations. We have seated as few as 15 people and as many as 20,000. Tell us the room and the numbers and we will lay it out.', k:['Conference chairs','Tiered seating','Layout plans','15 to 20,000 seats']},
+  {t:'Pipe & drape', p:P.ball, d:'Pipe and drape defines a room. Split a space, hide the back of house, or build a clean backdrop that makes a strong first impression. Installed properly, it looks like part of the venue.', k:['Backdrops','Partitions','Star cloth','Room dividers','Colour options']},
+  {t:'Furniture hire', p:P.airport, d:'Tables, poseur tables, lounge pieces and staging furniture to finish the room. Delivered, placed and collected with the rest of your kit.', k:['Poseur tables','Lounge sets','Lecterns','Bars and counters']},
+  {t:'Display boards', p:P.quad, d:'Portable display systems for schools and colleges, trade shows, conferences and exhibitions. Artwork, posters and signs, all shown at their best.', k:['Exhibition boards','Poster panels','Trade show stands','Signage']},
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const fmt = n => n.toLocaleString('en-IE');
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- nav ---------- */
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+$('#burger').onclick = () => document.body.classList.toggle('open');
+document.querySelectorAll('#drawer a').forEach(a => a.onclick = () => document.body.classList.remove('open'));
+
+/* ---------- hero slideshow ---------- */
+const slides = $('#slides'), dots = $('#dots');
+HERO.forEach((h, i) => {
+  const s = el('div', 'slide');
+  const im = el('img'); im.alt = h.t; im.src = img(h.p, 1920, 1200); if (i) im.loading = 'lazy';
+  s.append(im); slides.append(s); dots.append(el('i'));
+});
+let hi = -1;
+function heroGo(n){
+  hi = (n + HERO.length) % HERO.length;
+  slides.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('on', i === hi));
+  dots.querySelectorAll('i').forEach((d, i) => { d.classList.remove('on'); if (i === hi) { void d.offsetWidth; d.classList.add('on'); } });
+  $('#nowT').textContent = HERO[hi].t; $('#nowV').textContent = HERO[hi].v;
+}
+heroGo(0); setInterval(() => heroGo(hi + 1), 6000);
+if (fine) $('#hero').addEventListener('pointermove', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  $('#spot').style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  $('#spot').style.setProperty('--my', (e.clientY - r.top) + 'px');
+});
+
+/* ---------- marquee ---------- */
+const mq = $('#marq');
+[...CLIENTS, ...CLIENTS].forEach(c => mq.append(el('span', '', c)));
+
+/* ---------- services ---------- */
+const svcList = $('#svcList'), flt = $('#float'), fltImg = flt.querySelector('img');
+SERVICES.forEach((s, i) => {
+  const box = el('div', 'svc rv');
+  box.innerHTML = `<button class="svc-row" aria-expanded="false"><span class="no mono">0${i+1}</span><h3>${s.t}</h3><span class="plus" aria-hidden="true"></span></button>
+  <div class="svc-body"><div><div class="svc-inner"><span class="sp"></span><p>${s.d}</p><ul>${s.k.map(k => `<li>${k}</li>`).join('')}</ul><img class="m-img" loading="lazy" alt="${s.t}" src="${img(s.p, 900, 506)}"></div></div></div>`;
+  const row = box.querySelector('.svc-row');
+  row.onclick = () => { const o = box.classList.toggle('open'); row.setAttribute('aria-expanded', o); };
+  if (fine) {
+    row.addEventListener('pointerenter', () => { fltImg.src = img(s.p, 700, 525); flt.classList.add('on'); });
+    row.addEventListener('pointerleave', () => flt.classList.remove('on'));
+  }
+  svcList.append(box);
+});
+svcList.firstElementChild.classList.add('open');
+if (fine) {
+  let fx = 0, fy = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', e => { tx = e.clientX + 200; ty = e.clientY; });
+  (function loop(){ fx += (tx - fx) * .14; fy += (ty - fy) * .14; flt.style.left = fx + 'px'; flt.style.top = fy + 'px'; requestAnimationFrame(loop); })();
+}
+
+/* ---------- work ---------- */
+const grid = $('#grid'), chips = $('#chips');
+const cats = ['All', ...new Set(WORK.map(w => w.c))];
+cats.forEach((c, i) => {
+  const b = el('button', 'chip' + (i ? '' : ' on'), c);
+  b.onclick = () => {
+    chips.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    grid.querySelectorAll('.card').forEach(card => {
+      const show = c === 'All' || card.dataset.c === c;
+      card.classList.toggle('hide', !show);
+      card.classList.toggle('w', c === 'All' && card.dataset.w === 'w');
+      card.classList.toggle('f', c === 'All' && card.dataset.w === 'f');
+    });
+  };
+  chips.append(b);
+});
+WORK.forEach(w => {
+  const c = el('article', 'card rv' + (w.w ? ' ' + w.w : ''));
+  c.dataset.c = w.c; c.dataset.w = w.w || '';
+  c.innerHTML = `<img loading="lazy" alt="${w.t}" src="${img(w.p, 1200, 900)}"><span class="tag mono">${w.c}</span>
+  <div class="cap"><div><h3>${w.t}</h3><span class="mono">${w.v}</span></div><span class="go" aria-hidden="true">&rarr;</span></div>`;
+  c.tabIndex = 0;
+  c.onclick = () => openLb(w);
+  c.onkeydown = e => { if (e.key === 'Enter') openLb(w); };
+  grid.append(c);
+});
+const mw = $('#moreWork');
+MORE.forEach(([t, u]) => { const a = el('a', '', t); a.href = SITE + u; a.target = '_blank'; a.rel = 'noopener'; mw.append(a); });
+
+const lb = $('#lb');
+function openLb(w){
+  $('#lbImg').src = img(w.p, 1600, 1100); $('#lbImg').alt = w.t;
+  $('#lbTag').textContent = w.c + ' / ' + w.v; $('#lbT').textContent = w.t;
+  $('#lbP').textContent = 'Production by Red Penguin at ' + w.v + '. The full photo gallery for this event is on our current site.';
+  $('#lbA').href = SITE + w.u;
+  lb.classList.add('on'); document.body.style.overflow = 'hidden';
+}
+const closeLb = () => { lb.classList.remove('on'); document.body.style.overflow = ''; };
+$('#lbX').onclick = closeLb; lb.onclick = e => { if (e.target === lb) closeLb(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); document.body.classList.remove('open'); } });
+
+/* ---------- planner ---------- */
+const TYPES = ['Ball / gala','Concert','Conference','Festival','Fashion show','Graduation','Private party'];
+const WHERE = ['Indoors','Outdoors'];
+const KIT = ['Staging','Sound','Lighting','Screens','Seating','Drape','Display boards'];
+const state = { g:500, type:'Ball / gala', where:'Indoors', kit:new Set(['Staging','Sound','Lighting','Drape']) };
+
+function mkTog(host, list, single, key){
+  list.forEach(v => {
+    const b = el('button', '', v); b.type = 'button';
+    const on = () => single ? state[key] === v : state.kit.has(v);
+    b.classList.toggle('on', on());
+    b.onclick = () => {
+      if (single) state[key] = v; else state.kit.has(v) ? state.kit.delete(v) : state.kit.add(v);
+      host.querySelectorAll('button').forEach(x => x.classList.toggle('on', single ? state[key] === x.textContent : state.kit.has(x.textContent)));
+      render();
+    };
+    host.append(b);
+  });
+}
+mkTog($('#typeTog'), TYPES, true, 'type');
+mkTog($('#whereTog'), WHERE, true, 'where');
+mkTog($('#kitTog'), KIT, false);
+
+const gR = $('#gRange');
+function guestsFrom(v){
+  const raw = 5 * Math.pow(10000, v / 1000);
+  const step = raw < 50 ? 5 : raw < 500 ? 10 : raw < 5000 ? 50 : raw < 20000 ? 250 : 500;
+  return Math.max(5, Math.min(50000, Math.round(raw / step) * step));
+}
+gR.oninput = () => { state.g = guestsFrom(+gR.value); render(); };
+
+function size(g){
+  // rough starting points, team confirms
+  if (g <= 60)   return {stage:'2.4m x 1.2m riser', w:150, spk:1, fix:4,  mics:2,  scr:0, drape:6};
+  if (g <= 250)  return {stage:'4.8m x 2.4m', w:230, spk:1, fix:6,  mics:4,  scr:1, drape:10};
+  if (g <= 800)  return {stage:'7.2m x 4.8m', w:320, spk:2, fix:10, mics:8,  scr:2, drape:18};
+  if (g <= 3000) return {stage:'9.6m x 6m', w:410, spk:3, fix:16, mics:16, scr:2, drape:24};
+  if (g <= 12000)return {stage:'12m x 8m covered', w:500, spk:4, fix:24, mics:24, scr:2, drape:30};
+  return              {stage:'16m x 10m covered', w:580, spk:6, fix:36, mics:32, scr:2, drape:36};
+}
+
+const svg = $('#stageSvg');
+function render(){
+  const g = state.g, k = state.kit, s = size(g), out = state.where === 'Outdoors';
+  $('#gOut').textContent = fmt(g); $('#metaG').textContent = fmt(g); $('#metaT').textContent = state.type;
+  gR.style.setProperty('--p', (gR.value / 10) + '%');
+
+  const cx = 400, floor = 330, deckH = 34, w = s.w, x0 = cx - w / 2, x1 = cx + w / 2;
+  const top = floor - deckH, trussY = Math.max(70, 210 - w * .2);
+  let o = `<defs>
+    <linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2a3d" stop-opacity=".75"/><stop offset="1" stop-color="#ff2a3d" stop-opacity="0"/></linearGradient>
+    <pattern id="lat" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14 L14 0 M0 0 L14 14" stroke="#8d8a84" stroke-width="1"/></pattern>
+    <pattern id="fold" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#1a0a0c"/><rect width="6" height="10" fill="#2a0e12"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>`;
+  // sky / roof
+  if (out) {
+    o += `<g opacity=".55">${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*71)%120+10}" r="${i%3?1:1.6}" fill="#fff"/>`).join('')}</g>`;
+    if (k.has('Staging')) o += `<path d="M${x0-24} ${top} L${x0-24} ${trussY-36} Q${cx} ${trussY-110} ${x1+24} ${trussY-36} L${x1+24} ${top}" fill="none" stroke="#5b5953" stroke-width="5"/>
+      <path d="M${x0-24} ${trussY-36} Q${cx} ${trussY-110} ${x1+24} ${trussY-36}" fill="#2a2a2f" opacity=".9"/>`;
+  }
+  // drape backdrop
+  if (k.has('Drape')) o += `<rect x="${x0-10}" y="${trussY+8}" width="${w+20}" height="${top-trussY-8}" fill="url(#fold)"/>`;
+  // screens
+  if (k.has('Screens') && s.scr) {
+    const sw = Math.min(120, w * .3), sh = sw * .56;
+    const pos = s.scr === 1 ? [cx - sw/2] : [x0 - sw - 30, x1 + 30];
+    pos.forEach(px => { o += `<rect x="${px}" y="${trussY+20}" width="${sw}" height="${sh}" rx="3" fill="#0e0e12" stroke="#444" /><rect x="${px+4}" y="${trussY+24}" width="${sw-8}" height="${sh-8}" fill="#e3051b" opacity=".85"><animate attributeName="opacity" values=".85;.55;.85" dur="3s" repeatCount="indefinite"/></rect><text x="${px+sw/2}" y="${trussY+24+(sh-8)/2+5}" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="${sw/9}" fill="#fff">LIVE</text>`; });
+  }
+  // lighting beams + truss
+  if (k.has('Lighting')) {
+    const n = s.fix, gap = (w + 40) / (n + 1);
+    let beams = '', heads = '';
+    for (let i = 1; i <= n; i++) {
+      const lx = x0 - 20 + gap * i, red = i % 2 === 0, spread = 26 + (i % 3) * 8, aim = ((i % 5) - 2) * 18;
+      beams += `<polygon points="${lx-3},${trussY+10} ${lx+3},${trussY+10} ${lx+aim+spread},${floor} ${lx+aim-spread},${floor}" fill="url(#${red?'br':'bw'})" opacity=".55" style="mix-blend-mode:screen"><animateTransform attributeName="transform" type="rotate" values="${-8+i%4*4} ${lx} ${trussY+10};${8-i%3*5} ${lx} ${trussY+10};${-8+i%4*4} ${lx} ${trussY+10}" dur="${4+i%4}s" repeatCount="indefinite"/></polygon>`;
+      heads += `<rect x="${lx-5}" y="${trussY+4}" width="10" height="12" rx="2" fill="#222" stroke="#777"/><circle cx="${lx}" cy="${trussY+14}" r="3" fill="${red?'#ff2a3d':'#fff'}"/>`;
+    }
+    o += `<g>${beams}</g><rect x="${x0-30}" y="${trussY-8}" width="${w+60}" height="12" fill="url(#lat)" stroke="#8d8a84"/>`;
+    o += `<rect x="${x0-30}" y="${trussY-8}" width="10" height="${floor-trussY+8}" fill="url(#lat)" stroke="#8d8a84"/><rect x="${x1+20}" y="${trussY-8}" width="10" height="${floor-trussY+8}" fill="url(#lat)" stroke="#8d8a84"/>`;
+    o += heads;
+  }
+  // stage deck
+  if (k.has('Staging')) {
+    o += `<rect x="${x0}" y="${top}" width="${w}" height="${deckH}" fill="#1b1b1f" stroke="#55534e"/><rect x="${x0}" y="${top}" width="${w}" height="4" fill="#e3051b"/>`;
+    o += `<rect x="${cx-16}" y="${top}" width="32" height="${deckH}" fill="#0f0f12" opacity=".6"/>`;
+  } else {
+    o += `<line x1="${x0}" y1="${floor}" x2="${x1}" y2="${floor}" stroke="#55534e" stroke-dasharray="4 4"/>`;
+  }
+  // performer / lectern
+  const base = k.has('Staging') ? top : floor;
+  if (['Conference','Graduation'].includes(state.type)) o += `<path d="M${cx-14} ${base} L${cx-10} ${base-40} L${cx+10} ${base-40} L${cx+14} ${base}Z" fill="#2c2c31" stroke="#666"/><rect x="${cx-12}" y="${base-44}" width="24" height="5" fill="#e3051b"/>`;
+  else o += `<circle cx="${cx}" cy="${base-50}" r="8" fill="#f4f1ec"/><path d="M${cx-10} ${base} L${cx-8} ${base-40} L${cx+8} ${base-40} L${cx+10} ${base}Z" fill="#f4f1ec"/>`;
+  // speakers
+  if (k.has('Sound')) {
+    [x0 - 70, x1 + 40].forEach(px => {
+      for (let j = 0; j < s.spk; j++) {
+        const y = floor - 34 * (j + 1);
+        o += `<rect x="${px}" y="${y}" width="30" height="32" rx="2" fill="#141417" stroke="#5a5852"/><circle cx="${px+15}" cy="${y+18}" r="9" fill="#0a0a0c" stroke="#3a3935"/><circle cx="${px+15}" cy="${y+7}" r="2.5" fill="#3a3935"/>`;
+      }
+    });
+  }
+  // floor
+  o += `<rect x="0" y="${floor}" width="800" height="130" fill="#0c0c0e"/><line x1="0" y1="${floor}" x2="800" y2="${floor}" stroke="#2a2a2f"/>`;
+  // audience
+  const rows = Math.min(5, 1 + Math.floor(Math.log10(g))), seat = k.has('Seating');
+  let crowd = '';
+  for (let r = 0; r < rows; r++) {
+    const y = floor + 26 + r * 24, sc = 1 + r * .12, n = Math.min(60, Math.round(6 + Math.log10(g) * 6 + r * 4)), span = Math.min(780, 260 + Math.log10(g) * 120 + r * 40), sx = cx - span / 2;
+    for (let i = 0; i < n; i++) {
+      const px = sx + (span / (n - 1)) * i + ((r % 2) ? 4 : 0);
+      if (seat) crowd += `<rect x="${px-5*sc}" y="${y-2}" width="${10*sc}" height="${9*sc}" rx="2" fill="#e3051b" opacity="${.35 + r*.1}"/>`;
+      crowd += `<circle cx="${px}" cy="${y - 7*sc}" r="${4*sc}" fill="#f4f1ec" opacity="${.2 + r*.12}"/>`;
+    }
+  }
+  o += crowd;
+  // display boards
+  if (k.has('Display boards')) [[40, 'EXPO'], [700, 'INFO']].forEach(([px, t]) => { o += `<rect x="${px}" y="${floor-90}" width="60" height="86" fill="#f4f1ec" opacity=".9"/><rect x="${px+6}" y="${floor-82}" width="48" height="30" fill="#e3051b"/><text x="${px+30}" y="${floor-38}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#0b0b0c">${t}</text>`; });
+  svg.innerHTML = o;
+  // frame the rig: zoom in on small set-ups so the stage fills the box
+  const vTop = Math.max(0, trussY - (out && k.has('Staging') ? 110 : 40)), vBot = Math.min(460, floor + 34 + rows * 24);
+  let vbW = Math.min(800, Math.max(w + 300, 380)), vbH = vbW * 460 / 800;
+  if (vbH < vBot - vTop) { vbH = vBot - vTop; vbW = vbH * 800 / 460; }
+  const vbY = Math.max(0, Math.min(vTop - (vbH - (vBot - vTop)) / 2, 460 - vbH));
+  svg.setAttribute('viewBox', `${(400 - vbW / 2).toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`);
+
+  // kit list
+  const L = [];
+  if (k.has('Staging')) L.push(['Stage', s.stage + (out && g > 3000 ? '' : out ? ', covered' : '')]);
+  if (k.has('Sound')) L.push(['Sound', `PA for ${fmt(g)}, ${s.mics} mic channels`]);
+  if (k.has('Lighting')) L.push(['Lighting', `${s.fix} fixtures on truss`]);
+  if (k.has('Screens')) L.push(['Screens', s.scr ? `${s.scr} screen${s.scr>1?'s':''} with camera feed` : 'Small screen or TV']);
+  if (k.has('Seating')) L.push(['Seating', `${fmt(g)} seats, layout drawn`]);
+  if (k.has('Drape')) L.push(['Drape', `${s.drape}m backdrop and masking`]);
+  if (k.has('Display boards')) L.push(['Display boards', `${Math.max(4, Math.round(g / 60))} panels`]);
+  L.push(['Crew', g <= 250 ? 'Set-up and breakdown, tech on request' : 'Full crew, live tech on the night']);
+  $('#kitList').innerHTML = L.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join('');
+  return L;
+}
+gR.value = 540; state.g = guestsFrom(540); render();
+
+function mailto(subject, body){
+  location.href = `mailto:info@redpenguin.ie?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+$('#planForm').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target), L = render();
+  const body = [`Name: ${f.get('name')}`, `Email: ${f.get('email')}`, `Date: ${f.get('date') || 'tbc'}`, `Venue: ${f.get('venue') || 'tbc'}`,
+    `Event: ${state.type}, ${state.where.toLowerCase()}`, `Guests: ${fmt(state.g)}`, '', 'Starting kit:', ...L.map(([a, b]) => `- ${a}: ${b}`)].join('\n');
+  mailto(`Event enquiry: ${state.type}, ${fmt(state.g)} guests`, body);
+  $('#planSent').textContent = 'Your email app should open with the details filled in.';
+};
+$('#contactForm').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  mailto(`Enquiry from ${f.get('first')} ${f.get('last')}`.trim(), `${f.get('msg')}\n\n${f.get('first')} ${f.get('last')}\n${f.get('email')}\n${f.get('phone')}`);
+  $('#contactSent').textContent = 'Your email app should open with the message ready to send.';
+};
+
+/* ---------- about images ---------- */
+$('#ab1').src = img(P.about1, 900, 1000); $('#ab2').src = img(P.about2, 700, 760);
+
+/* ---------- reveal + counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-to]').forEach(count);
+}), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(x => io.observe(x));
+function count(n){
+  const to = +n.dataset.to, sup = n.querySelector('sup'), t0 = performance.now(), dur = 1600;
+  (function f(t){
+    const p = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+    n.firstChild.textContent = n.hasAttribute('data-fmt') ? fmt(v) : v;
+    if (p < 1) requestAnimationFrame(f);
+  })(t0);
+  if (sup) n.append(sup);
+}
+</script>
+</body>
+</html>
