@@ -65,7 +65,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 @media (max-aspect-ratio:9/16){.pin video{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
-.fbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(20,12,14,.08)}
+/* when the film ends it hands over to full-screen event photos */
+.after{position:absolute;inset:0;background:var(--ox);opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 0s 1.3s}
+.pin.done .after{opacity:1;visibility:visible;transition:opacity 1.3s ease}
+.after .ph{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.after .ph.on{opacity:1}
+.after .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.after .ph.on img{animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.after .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,14,.55) 0%,rgba(20,12,14,0) 26%,rgba(20,12,14,0) 52%,rgba(20,12,14,.78) 100%)}
+.acap{position:absolute;left:var(--pad);right:var(--pad);bottom:max(118px,calc(env(safe-area-inset-bottom) + 100px));color:#fff;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.acap b{font-size:clamp(34px,5.4vw,84px);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;transition:opacity .5s}
+.acap span{font-size:clamp(16px,1.4vw,20px);opacity:.85;transition:opacity .5s}
+.acap.swap b,.acap.swap span{opacity:0}
+.pin.done .hfoot{color:rgba(255,255,255,.78)}
+.pin.done .fbar{opacity:0}
+.fbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(20,12,14,.08);transition:opacity .6s}
 .fbar i{display:block;height:100%;width:0;background:var(--red)}
 .hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:max(66px,calc(env(safe-area-inset-bottom) + 50px));display:flex;justify-content:space-between;align-items:end;gap:20px;color:var(--mute)}
 .hfoot .sc{display:flex;align-items:center;gap:10px}
@@ -210,6 +225,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="film" id="top" data-theme="light">
   <div class="pin">
     <video id="iv" src="intro.mp4" muted autoplay playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Red Penguin logo film"></video>
+    <div class="after" id="after">
+      <div class="ph" data-src="../img/arc.jpg" data-v="Clayton Hotel" data-e="Cork Arc Ball"><img alt="Cork Arc Ball at the Clayton Hotel"></div>
+      <div class="ph" data-src="../img/indie.jpg" data-v="Virgin Media Park" data-e="Indie Festival"><img alt="Indie Festival at Virgin Media Park"></div>
+      <div class="ph" data-src="../img/wonka.jpg" data-v="Musgraves" data-e="Wonka"><img alt="Wonka night for Musgraves"></div>
+      <div class="ph" data-src="../img/quad.jpg" data-v="UCC" data-e="A Summer's Evening on the Quad"><img alt="A Summer's Evening on the Quad at UCC"></div>
+      <div class="ph" data-src="../img/airport.jpg" data-v="Cork Airport" data-e="Christmas"><img alt="Christmas at Cork Airport"></div>
+      <div class="shade"></div>
+      <div class="acap" id="acap"><b></b><span></span></div>
+    </div>
     <div class="fbar" aria-hidden="true"><i id="ivBar"></i></div>
     <div class="hfoot small">
       <span>Event Production &amp; Management &middot; Cork</span>
@@ -370,15 +394,42 @@ const tryPlay = () => { if (iv.paused && !iv.ended) { const p = iv.play(); if (p
 if (!calm) tryPlay();
 // phones in low-power mode refuse autoplay: start on the first touch or scroll instead
 ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(t => addEventListener(t, () => { if (!calm) tryPlay(); }, { passive: true, once: true }));
-iv.addEventListener('timeupdate', () => { ivBar.style.width = (iv.currentTime / (iv.duration || 10) * 100) + '%'; });
-iv.addEventListener('ended', () => { ivBar.style.width = '100%'; });
+/* after the film: full-screen event photos, slowly zooming, changing every 5.5 s */
+const pin = $('#top .pin'), phs = [...document.querySelectorAll('#after .ph')], acap = $('#acap');
+let phI = -1, phT = null, phLoaded = false;
+const loadPhotos = () => { if (phLoaded) return; phLoaded = true; phs.forEach(p => { p.querySelector('img').src = p.dataset.src; }); };
+function showPhoto(n) {
+  phI = (n + phs.length) % phs.length;
+  phs.forEach((p, i) => p.classList.toggle('on', i === phI));
+  acap.classList.add('swap');
+  setTimeout(() => { acap.querySelector('b').textContent = phs[phI].dataset.v; acap.querySelector('span').textContent = phs[phI].dataset.e; acap.classList.remove('swap'); }, 450);
+}
+function afterFilm() {
+  loadPhotos();
+  pin.classList.add('done'); $('#top').dataset.theme = 'dark';
+  showPhoto(0); clearInterval(phT); phT = setInterval(() => showPhoto(phI + 1), 5500);
+  // release the finished film so it stops using the processor
+  iv.pause(); iv.removeAttribute('src'); iv.load(); iv.pause();
+  frame();
+}
+iv.addEventListener('timeupdate', () => {
+  ivBar.style.width = (iv.currentTime / (iv.duration || 10) * 100) + '%';
+  if (iv.currentTime > 4) loadPhotos();           // fetch the photos while the film is still playing
+});
+iv.addEventListener('ended', () => { ivBar.style.width = '100%'; setTimeout(afterFilm, 700); });
+if (calm) setTimeout(afterFilm, 0);               // reduced motion: skip the film, show the photos
 (function speed() {
   boost *= .93;                                    // eases back to normal speed when scrolling stops
   const want = Math.min(8, 1 + boost);
   if (Math.abs(want - rate) > .04) { rate = want; try { iv.playbackRate = rate; } catch (e) {} }
   requestAnimationFrame(speed);
 })();
-$('#replay').onclick = () => { scrollTo({ top: 0 }); iv.currentTime = 0; tryPlay(); };
+$('#replay').onclick = () => {
+  scrollTo({ top: 0 });
+  clearInterval(phT); pin.classList.remove('done'); film.dataset.theme = 'light';
+  if (!iv.getAttribute('src')) { iv.src = 'intro.mp4'; iv.load(); }
+  iv.currentTime = 0; tryPlay();
+};
 
 /* ---------- menu sheet (phone) ---------- */
 const sheet = $('#sheet');

@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Event proposal | Red Penguin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141012">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --red:#d2202f; --ink:#141012; --ink2:#2a191c; --blush:#f8ebe8; --bone:#f4f1ec; --white:#fff;
+  --mute:#6b6264; --mute-l:#b9aeb0; --line:#e6d6d3;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --f:'Archivo',Arial,sans-serif;
+  --px:clamp(22px,5.2vw,92px); --py:clamp(22px,5.6vh,64px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;touch-action:pan-y}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.cap{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+
+/* ---------- slides ---------- */
+.deck{position:fixed;inset:0;overflow:hidden}
+.sl{position:absolute;inset:0;overflow:hidden;visibility:hidden;opacity:0;transform:scale(1.025);transition:opacity .7s var(--ease),transform .9s var(--ease),visibility 0s .7s;padding:var(--py) var(--px) calc(var(--py) + 46px)}
+.sl.on{visibility:visible;opacity:1;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease);z-index:2}
+.sl.dark{background:var(--ink);color:var(--bone)}
+.sl.red{background:var(--red);color:#fff}
+.sl.light{background:var(--white)}
+.sl.blush{background:var(--blush)}
+/* things on a slide arrive one after another */
+[data-a]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.sl.on [data-a]{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 110ms + 250ms)}
+.ttl{font-size:clamp(34px,min(4.6vw,8vh),72px)}
+.foot{position:absolute;left:var(--px);bottom:calc(var(--py) - 6px);display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.foot img{width:26px;height:26px}
+.dark .foot,.red .foot{color:var(--mute-l)}
+
+/* ring motif from the logo: draws itself in */
+.ring{position:absolute;pointer-events:none}
+.ring circle{fill:none;stroke-dasharray:1004;stroke-dashoffset:1004;transition:stroke-dashoffset 2.2s cubic-bezier(.6,.05,.2,1) .2s}
+.sl.on .ring circle{stroke-dashoffset:0}
+
+/* 1 film */
+.s-film{background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%);padding:0}
+.s-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+@media (max-aspect-ratio:9/16){.s-film video{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
+.s-film .hint{position:absolute;left:var(--px);bottom:calc(var(--py) - 4px);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+
+/* 2 title */
+.s-title .logo{width:clamp(130px,15vw,230px)}
+.s-title .ring{right:-14vmin;top:-22vmin;width:96vmin;height:96vmin}
+.s-title h1{position:absolute;left:var(--px);bottom:34%;font-size:clamp(54px,min(9vw,15vh),150px);max-width:9ch}
+.s-title .sub{position:absolute;left:var(--px);top:calc(66% + 18px);font-size:clamp(17px,1.7vw,24px);color:var(--mute-l)}
+.s-title .url{position:absolute;left:var(--px);bottom:calc(var(--py) - 4px);font-size:13px;color:var(--mute-l)}
+
+/* contents */
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);margin-top:clamp(28px,7vh,80px)}
+.toc a{text-decoration:none;display:block}
+.toc .n{font-size:clamp(64px,min(9vw,16vh),150px);color:var(--red);transition:transform .5s var(--ease)}
+.toc a:hover .n{transform:translateY(-6px)}
+.toc hr{border:0;border-top:1px solid var(--line);margin:14px 0 16px}
+.toc h3{font-size:clamp(22px,2.3vw,34px);font-stretch:62%;font-weight:800;line-height:1}
+.toc p{font-size:clamp(14px,1.15vw,17px);color:var(--mute);margin-top:10px;line-height:1.4}
+
+/* section */
+.s-sec .num{font-size:clamp(110px,min(17vw,30vh),280px);color:#f2a4a9;margin-top:2vh}
+.s-sec h2{font-size:clamp(48px,min(7.4vw,13vh),124px);margin-top:3vh;max-width:11ch}
+.s-sec .ring{right:-8vmin;bottom:-30vmin;width:78vmin;height:78vmin}
+.s-sec .badge{position:absolute;right:var(--px);bottom:calc(var(--py) - 4px);width:46px;height:46px}
+
+/* photo right */
+.s-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);padding:0}
+.s-photo .tx{padding:var(--py) var(--px) calc(var(--py) + 46px);display:flex;flex-direction:column;justify-content:center}
+.s-photo ul{list-style:none;margin-top:clamp(18px,4vh,40px)}
+.s-photo li{font-size:clamp(17px,1.5vw,22px);padding:12px 0 12px 28px;border-bottom:1px solid var(--line);position:relative}
+.s-photo li::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;border-radius:50%;background:var(--red);transform:translateY(-50%)}
+.s-photo .ph{position:relative;overflow:hidden}
+.s-photo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.sl.on .ph img{transform:scale(1)}
+
+/* statement */
+.s-state{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.s-state .badge{width:54px;height:54px;margin-bottom:4vh}
+.s-state h2{font-size:clamp(46px,min(7vw,12vh),120px);max-width:15ch}
+.s-state h2 .w{display:inline-block;opacity:.1;transition:opacity .35s}
+.s-state.on h2 .w{opacity:1;transition-delay:calc(var(--i) * 120ms + 400ms)}
+.s-state h2 .red{color:var(--red)}
+.s-state p{margin-top:4vh;color:var(--mute);font-size:clamp(15px,1.3vw,19px)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(26px,7vh,80px)}
+.nums div{background:var(--blush);padding:clamp(20px,2.6vw,40px);min-height:clamp(170px,34vh,330px);display:flex;flex-direction:column;justify-content:space-between}
+.nums div:first-child{background:var(--red);color:#fff}
+.nums b{display:block;font-size:clamp(46px,min(6vw,11vh),104px);font-stretch:62%;font-weight:800;line-height:.9;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums div:first-child b{color:#fff}
+.nums span{font-size:clamp(14px,1.25vw,18px);line-height:1.35}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(18px,4vh,44px)}
+.tiles figure{position:relative}
+.tiles .im{overflow:hidden;aspect-ratio:2.25/1;background:#eee}
+.tiles img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tiles figure:hover img{transform:scale(1.06)}
+.tiles figcaption{font-size:clamp(17px,1.6vw,24px);font-stretch:62%;font-weight:800;margin-top:10px}
+
+/* two columns */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,70px);margin-top:clamp(18px,5vh,56px)}
+.cols h3{font-size:clamp(26px,2.6vw,40px);font-stretch:62%;font-weight:800;color:var(--red);margin:0 0 10px}
+.cols h3+ul{margin-bottom:clamp(16px,3.5vh,34px)}
+.cols ul{list-style:none}
+.cols li{font-size:clamp(16px,1.45vw,21px);padding:8px 0 8px 24px;position:relative}
+.cols li::before{content:"";position:absolute;left:0;top:1.05em;width:9px;height:2px;background:var(--red)}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(40px,12vh,130px);text-align:center}
+.tl::before{content:"";position:absolute;left:10%;right:10%;top:calc(clamp(30px,3.6vw,54px) + 34px);height:2px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .4s}
+.sl.on .tl::before{transform:scaleX(1)}
+.tl .t{font-size:clamp(30px,3.6vw,54px);font-stretch:62%;font-weight:800;color:var(--red);line-height:1}
+.tl i{display:block;width:26px;height:26px;border-radius:50%;border:3px solid var(--red);background:#fff;margin:22px auto 20px;position:relative;z-index:1}
+.tl .hot i{background:var(--red)}
+.tl h4{font-size:clamp(20px,2vw,30px);font-stretch:62%;font-weight:800}
+.tl p{font-size:clamp(13px,1.1vw,16px);color:var(--mute);margin-top:6px;padding:0 6px}
+
+/* table */
+.qt{width:100%;border-collapse:collapse;margin-top:clamp(18px,4.5vh,48px);font-size:clamp(14px,1.25vw,18px)}
+.qt th{background:var(--ink);color:#fff;text-align:left;font-stretch:62%;font-weight:800;font-size:1.15em;padding:12px 16px}
+.qt td{padding:clamp(9px,1.6vh,15px) 16px;border-bottom:1px solid var(--line)}
+.qt tr:nth-child(even) td{background:var(--blush)}
+.qt .r{text-align:right;white-space:nowrap}
+.qt tfoot td{background:var(--red)!important;color:#fff;font-stretch:62%;font-weight:800;font-size:1.2em;border:0}
+.qt tbody tr{opacity:0;transform:translateX(-14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.sl.on .qt tbody tr{opacity:1;transform:none;transition-delay:calc(var(--r) * 90ms + 400ms)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(18px,4vh,44px)}
+.gal .im{overflow:hidden;aspect-ratio:1.08/1}
+.gal img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 6s linear}
+.sl.on .gal img{transform:scale(1)}
+.gal b{display:block;font-size:clamp(17px,1.6vw,24px);font-stretch:62%;font-weight:800;text-transform:uppercase;margin-top:12px}
+.gal span{font-size:clamp(13px,1.1vw,16px);color:var(--mute)}
+
+/* closing */
+.s-end .ring{left:-26vmin;bottom:-40vmin;width:100vmin;height:100vmin}
+.s-end .tx{position:absolute;left:44%;right:var(--px);top:50%;transform:translateY(-55%)}
+.s-end h2{font-size:clamp(64px,min(10vw,17vh),170px)}
+.s-end .ct{margin-top:4vh;font-size:clamp(18px,1.8vw,26px);line-height:1.6}
+.s-end .ct a{text-decoration:none;border-bottom:1px solid rgba(244,241,236,.35)}
+.s-end .ct a:hover{border-color:var(--red);color:#fff}
+.s-end .ct small{display:block;font-size:.72em;color:var(--mute-l);line-height:1.5;margin-top:10px}
+.s-end .logo{position:absolute;right:var(--px);bottom:calc(var(--py) + 30px);width:clamp(120px,13vw,200px)}
+
+/* ---------- controls ---------- */
+.prog{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:20;background:rgba(127,127,127,.18)}
+.prog i{display:block;height:100%;background:var(--red);width:0;transition:width .6s var(--ease)}
+.ctl{position:fixed;right:calc(var(--px) - 10px);bottom:calc(var(--py) - 16px);z-index:20;display:flex;align-items:center;gap:4px;color:var(--ink)}
+body.t-dark .ctl,body.t-red .ctl{color:var(--bone)}
+.ctl button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .25s}
+.ctl button:hover{background:rgba(127,127,127,.18)}
+.ctl svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ctl .cnt{font-size:13px;font-weight:600;letter-spacing:.08em;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+body.t-red .s-sec .badge{display:none}
+body.t-red .ctl{right:calc(var(--px) + 46px)}
+
+/* overview */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(20,16,18,.96);padding:clamp(20px,4vw,60px);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.ov.on{opacity:1;visibility:visible;transition:opacity .35s}
+.ov h2{color:var(--bone);font-size:clamp(30px,4vw,56px);margin-bottom:24px}
+.ov .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ov button{text-align:left;aspect-ratio:16/9;padding:14px;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;border:2px solid transparent;transition:border-color .2s,transform .3s var(--ease)}
+.ov button:hover{transform:translateY(-3px)}
+.ov button.cur{border-color:var(--red)}
+.ov button b{font-size:13px;letter-spacing:.1em}
+.ov button span{font-size:22px;font-stretch:62%;font-weight:800;line-height:1}
+.ov .x{position:fixed;top:16px;right:20px;width:44px;height:44px;color:var(--bone);font-size:15px;font-weight:600;letter-spacing:.1em;width:auto;aspect-ratio:auto;padding:0 12px;border:0}
+
+/* content slides: title at the top, content centred and filling the rest */
+.sl.light:not(.s-photo){display:flex;flex-direction:column}
+.sl.light:not(.s-photo)>.ttl{flex:none}
+.sl.light:not(.s-photo)>:is(.toc,.nums,.tiles,.cols,.tl,.qt,.gal){margin-top:auto!important;margin-bottom:auto}
+.toc .n{font-size:clamp(64px,min(10vw,20vh),190px)}
+.toc h3{font-size:clamp(22px,2.6vw,40px)}
+.toc p{font-size:clamp(14px,1.3vw,20px)}
+.nums div{min-height:clamp(170px,46vh,470px)}
+.nums b{font-size:clamp(46px,min(6.6vw,13vh),120px)}
+.nums span{font-size:clamp(14px,1.4vw,21px)}
+.tiles .im{aspect-ratio:auto;height:max(120px,calc((100vh - 400px) / 2))}
+.gal .im{aspect-ratio:auto;height:max(200px,calc(100vh - 420px))}
+.cols li{font-size:clamp(16px,1.7vw,25px)}
+.cols h3{font-size:clamp(26px,3vw,46px)}
+.tl .t{font-size:clamp(30px,4.4vw,66px)}
+.tl::before{top:calc(clamp(30px,4.4vw,66px) + 34px)}
+.tl h4{font-size:clamp(20px,2.4vw,36px)}
+.tl p{font-size:clamp(13px,1.3vw,19px)}
+.qt{font-size:clamp(15px,1.45vw,22px)}
+.qt td{padding:clamp(10px,2.1vh,20px) 18px}
+/* controls sit on a small pill so they read over photos too */
+.ctl{background:rgba(255,255,255,.9);border-radius:999px;padding:2px 6px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+body.t-dark .ctl{background:rgba(20,16,18,.6);box-shadow:none}
+body.t-red .ctl{background:rgba(0,0,0,.14);box-shadow:none}
+
+/* ---------- phones ---------- */
+@media (max-width:760px){
+  .sl{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:110px}
+  .s-film,.s-title,.s-sec,.s-end,.s-state{overflow:hidden}
+  .ttl{font-size:clamp(32px,9.4vw,46px)}
+  .toc,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toc{row-gap:26px}
+  .toc .n{font-size:64px}
+  .nums div{min-height:150px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:1fr;gap:6px}
+  .tl{grid-template-columns:1fr;text-align:left;margin-top:30px;row-gap:22px}
+  .tl::before{left:12px;right:auto;top:10px;bottom:10px;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+  .sl.on .tl::before{transform:scaleY(1)}
+  .tl>div{display:grid;grid-template-columns:26px 72px 1fr;column-gap:14px;align-items:center}
+  .tl i{margin:0;grid-column:1;grid-row:1/3}
+  .tl .t{grid-column:2;grid-row:1/3;font-size:28px}
+  .tl h4{grid-column:3;grid-row:1;font-size:22px}
+  .tl p{grid-column:3;grid-row:2;margin:0;padding:0;font-size:14px}
+  .tl::before{top:13px;bottom:13px}
+  .tiles .im{height:auto;aspect-ratio:1.6/1}
+  .gal .im{height:auto;aspect-ratio:16/9}
+  .nums div{min-height:150px}
+  .nums b{font-size:clamp(36px,10.5vw,48px)}
+  .nums span{font-size:14px}
+  .toc .n{font-size:64px}
+  .toc h3{font-size:22px}
+  .toc p{font-size:14px}
+  .cols li{font-size:16px}
+  .cols h3{font-size:26px}
+  .qt{font-size:14px}
+  .qt td{padding:10px 8px}
+  .s-title .ring{right:-52vmin;bottom:-52vmin}
+  .s-title .sub{top:calc(30% + 76px);bottom:auto}
+  .qt{font-size:14px}
+  .qt th,.qt td{padding:9px 8px}
+  .qt .hide-m{display:none}
+  .gal{grid-template-columns:1fr}
+  .gal .im{aspect-ratio:16/9}
+  .s-photo{grid-template-columns:1fr;grid-template-rows:38vh auto;overflow-y:auto}
+  .s-photo .ph{grid-row:1}
+  .s-photo .tx{grid-row:2;padding-top:26px;justify-content:start}
+  .s-title h1{bottom:auto;top:30%;max-width:none}
+  .s-title .ring{right:-40vmin;top:auto;bottom:-20vmin;width:110vmin;height:110vmin}
+  .s-end .tx{left:var(--px);top:26%;transform:none}
+  .s-end .logo{left:var(--px);right:auto;bottom:calc(var(--py) + 50px)}
+  .s-end .ring{left:auto;right:-50vmin;bottom:-30vmin}
+  .ctl{right:6px;bottom:8px}
+  body.t-red .ctl{right:60px}
+  .foot{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <section class="sl s-film" data-t="light" data-name="Opening film">
+    <video id="film" src="../2/intro.mp4" muted playsinline preload="auto" disablepictureinpicture aria-label="Red Penguin logo film"></video>
+    <span class="hint">Press the right arrow or swipe to begin</span>
+  </section>
+
+  <section class="sl dark s-title" data-t="dark" data-name="Title">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" stroke="#d2202f" stroke-width="2.6" pathLength="1000" transform="rotate(-90 50 50)"/></svg>
+    <img class="logo" data-a style="--d:0" src="../2/logo-xl-light.png" alt="Red Penguin">
+    <h1 class="cap" data-a style="--d:2">Event proposal</h1>
+    <p class="sub" data-a style="--d:3">Client name &middot; Venue &middot; Date</p>
+    <span class="url">redpenguin.ie</span>
+  </section>
+
+  <section class="sl light" data-t="light" data-name="Contents">
+    <h2 class="ttl cap" data-a>What's inside</h2>
+    <div class="toc">
+      <a href="#4" data-a style="--d:1"><div class="n cap">01</div><hr><h3>The event</h3><p>The brief, the venue and the numbers</p></a>
+      <a href="#8" data-a style="--d:2"><div class="n cap">02</div><hr><h3>Staging &amp; production</h3><p>Stage, sound, lighting, seating and drape</p></a>
+      <a href="#11" data-a style="--d:3"><div class="n cap">03</div><hr><h3>On the day</h3><p>Load-in to clear-out</p></a>
+      <a href="#12" data-a style="--d:4"><div class="n cap">04</div><hr><h3>Quote</h3><p>What it costs and what is included</p></a>
+    </div>
+    <div class="foot"><img src="../2/badge-red.png" alt="">Red Penguin</div>
+  </section>
+
+  <section class="sl red s-sec" data-t="red" data-name="01 The event">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" stroke="rgba(255,255,255,.45)" stroke-width=".7" pathLength="1000" transform="rotate(-90 50 50)"/></svg>
+    <div class="num cap" data-a>01</div>
+    <h2 class="cap" data-a style="--d:1">The event</h2>
+    <img class="badge" src="../2/badge-white.png" alt="">
+  </section>
+
+  <section class="sl light s-photo" data-t="light" data-name="The brief">
+    <div class="tx">
+      <h2 class="ttl cap" data-a>The brief</h2>
+      <ul>
+        <li data-a style="--d:1">A black-tie ball for 450 guests</li>
+        <li data-a style="--d:2">Hotel ballroom, dancefloor in the middle of the room</li>
+        <li data-a style="--d:3">Stage for a ten-piece band and the speeches</li>
+        <li data-a style="--d:4">Lighting to match the client colours</li>
+        <li data-a style="--d:5">Set up on the day, cleared by 2am</li>
+      </ul>
+    </div>
+    <div class="ph"><img src="../img/arc.jpg" alt="Cork Arc Ball set-up at the Clayton Hotel"></div>
+  </section>
+
+  <section class="sl blush s-state" data-t="light" data-name="Statement">
+    <img class="badge" data-a src="../2/badge-red.png" alt="">
+    <h2 class="cap words">In any event, talk to the <span class="red">Red Penguin.</span></h2>
+    <p data-a style="--d:6">Event production and management, Cork</p>
+  </section>
+
+  <section class="sl light" data-t="light" data-name="In numbers">
+    <h2 class="ttl cap" data-a>Red Penguin in numbers</h2>
+    <div class="nums">
+      <div data-a style="--d:1"><b data-to="20" data-suf="+">0</b><span>years creating events</span></div>
+      <div data-a style="--d:2"><b data-to="50000">0</b><span>guests at our biggest events</span></div>
+      <div data-a style="--d:3"><b data-to="20000">0</b><span>seats supplied for one event</span></div>
+      <div data-a style="--d:4"><b data-to="15">0</b><span>guests at our smallest seated set-up</span></div>
+    </div>
+    <div class="foot"><img src="../2/badge-red.png" alt="">Red Penguin</div>
+  </section>
+
+  <section class="sl red s-sec" data-t="red" data-name="02 Staging &amp; production">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" stroke="rgba(255,255,255,.45)" stroke-width=".7" pathLength="1000" transform="rotate(-90 50 50)"/></svg>
+    <div class="num cap" data-a>02</div>
+    <h2 class="cap" data-a style="--d:1">Staging &amp; production</h2>
+    <img class="badge" src="../2/badge-white.png" alt="">
+  </section>
+
+  <section class="sl light" data-t="light" data-name="What we bring">
+    <h2 class="ttl cap" data-a>What we bring</h2>
+    <div class="tiles">
+      <figure data-a style="--d:1"><div class="im"><img src="../img/indie.jpg" alt="Staging"></div><figcaption>Staging</figcaption></figure>
+      <figure data-a style="--d:2"><div class="im"><img src="../img/wonka.jpg" alt="Audio visual"></div><figcaption>Audio visual</figcaption></figure>
+      <figure data-a style="--d:3"><div class="im"><img src="../img/arc.jpg" alt="Lighting"></div><figcaption>Lighting</figcaption></figure>
+      <figure data-a style="--d:4"><div class="im"><img src="../img/mtu.jpg" alt="Seating"></div><figcaption>Seating</figcaption></figure>
+      <figure data-a style="--d:5"><div class="im"><img src="../img/ball.jpg" alt="Pipe and drape"></div><figcaption>Pipe &amp; drape</figcaption></figure>
+      <figure data-a style="--d:6"><div class="im"><img src="../img/quad.jpg" alt="Display boards"></div><figcaption>Display boards</figcaption></figure>
+    </div>
+    <div class="foot"><img src="../2/badge-red.png" alt="">Red Penguin</div>
+  </section>
+
+  <section class="sl light" data-t="light" data-name="What we'll supply">
+    <h2 class="ttl cap" data-a>What we'll supply</h2>
+    <div class="cols">
+      <div data-a style="--d:1">
+        <h3>Staging</h3><ul><li>7.2m x 4.8m stage with steps and handrail</li><li>Lectern and radio mic for speeches</li></ul>
+        <h3>Sound</h3><ul><li>Full PA for the band and DJ</li><li>Sound engineer on the night</li></ul>
+      </div>
+      <div data-a style="--d:2">
+        <h3>Lighting</h3><ul><li>Uplighting around the room in the client colours</li><li>Moving heads on truss over the dancefloor</li></ul>
+        <h3>Pipe &amp; drape</h3><ul><li>Black drape behind the stage</li><li>Drape to hide the back of house</li></ul>
+      </div>
+    </div>
+    <div class="foot"><img src="../2/badge-red.png" alt="">Red Penguin</div>
+  </section>
+
+  <section class="sl light" data-t="light" data-name="On the day">
+    <h2 class="ttl cap" data-a>On the day</h2>
+    <div class="tl">
+      <div data-a style="--d:1"><div class="t">08:00</div><i></i><h4>Load-in</h4><p>Trucks at the venue</p></div>
+      <div data-a style="--d:2"><div class="t">10:00</div><i></i><h4>Rig</h4><p>Stage, truss and drape up</p></div>
+      <div data-a style="--d:3"><div class="t">16:00</div><i></i><h4>Sound check</h4><p>Band and speeches</p></div>
+      <div data-a style="--d:4" class="hot"><div class="t">19:00</div><i></i><h4>Doors</h4><p>Guests arrive</p></div>
+      <div data-a style="--d:5"><div class="t">01:00</div><i></i><h4>Clear</h4><p>Breakdown and load-out</p></div>
+    </div>
+    <div class="foot"><img src="../2/badge-red.png" alt="">Red Penguin</div>
+  </section>
+
+  <section class="sl light" data-t="light" data-name="Quote summary">
+    <h2 class="ttl cap" data-a>Quote summary</h2>
+    <table class="qt" data-a style="--d:1">
+      <thead><tr><th>Item</th><th class="hide-m">What is included</th><th class="r">Cost</th></tr></thead>
+      <tbody>
+        <tr style="--r:0"><td>Staging</td><td class="hide-m">Stage, steps, handrail, lectern</td><td class="r">&euro;0,000</td></tr>
+        <tr style="--r:1"><td>Sound</td><td class="hide-m">PA, mics, desk and engineer</td><td class="r">&euro;0,000</td></tr>
+        <tr style="--r:2"><td>Lighting</td><td class="hide-m">Uplighting, moving heads, truss</td><td class="r">&euro;0,000</td></tr>
+        <tr style="--r:3"><td>Pipe &amp; drape</td><td class="hide-m">Stage backdrop and masking</td><td class="r">&euro;0,000</td></tr>
+        <tr style="--r:4"><td>Crew</td><td class="hide-m">Delivery, set-up and clear</td><td class="r">&euro;0,000</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total (ex VAT)</td><td class="hide-m"></td><td class="r">&euro;0,000</td></tr></tfoot>
+    </table>
+    <div class="foot"><img src="../2/badge-red.png" alt="">Red Penguin</div>
+  </section>
+
+  <section class="sl light" data-t="light" data-name="Recent work">
+    <h2 class="ttl cap" data-a>Recent work</h2>
+    <div class="gal">
+      <figure data-a style="--d:1"><div class="im"><img src="../img/about1.jpg" alt="Cork Arc Ball at the Clayton Hotel"></div><b>Clayton Hotel</b><span>Cork Arc Ball</span></figure>
+      <figure data-a style="--d:2"><div class="im"><img src="../img/indie.jpg" alt="Indie Festival at Virgin Media Park"></div><b>Virgin Media Park</b><span>Indie Festival</span></figure>
+      <figure data-a style="--d:3"><div class="im"><img src="../img/airport.jpg" alt="Christmas at Cork Airport"></div><b>Cork Airport</b><span>Christmas</span></figure>
+    </div>
+    <div class="foot"><img src="../2/badge-red.png" alt="">Red Penguin</div>
+  </section>
+
+  <section class="sl dark s-end" data-t="dark" data-name="Let's talk">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" stroke="#d2202f" stroke-width="2.6" pathLength="1000" transform="rotate(-90 50 50)"/></svg>
+    <div class="tx">
+      <h2 class="cap" data-a>Let's talk!</h2>
+      <p class="ct" data-a style="--d:2"><a href="mailto:info@redpenguin.ie">info@redpenguin.ie</a><br><a href="tel:+353214318480">(021) 431 8480</a><small>Unit 18 Monahan Road Business Park,<br>Ballintemple, Cork T12 X239</small></p>
+    </div>
+    <img class="logo" data-a style="--d:3" src="../2/logo-xl-light.png" alt="Red Penguin">
+  </section>
+
+</main>
+
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<nav class="ctl" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt" aria-live="polite">01 / 14</span>
+  <button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="gridBtn" aria-label="All slides"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
+  <button id="fsBtn" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<div class="ov" id="ov" role="dialog" aria-label="All slides">
+  <button class="x" id="ovX">Close</button>
+  <h2 class="cap">All slides</h2>
+  <div class="grid" id="ovGrid"></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const slides = [...document.querySelectorAll('.sl')];
+const N = slides.length, film = $('#film');
+const fmt = n => n.toLocaleString('en-IE');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur = -1;
+
+// statement words light up one by one
+document.querySelectorAll('.words').forEach(h => {
+  let i = 0;
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = w; f.append(s); } });
+      c.replaceWith(f);
+    } else walk(c);
+  });
+  walk(h);
+});
+
+// numbers count up when their slide arrives
+function countUp(sl) {
+  sl.querySelectorAll('[data-to]').forEach((b, k) => {
+    const to = +b.dataset.to, suf = b.dataset.suf || '', t0 = performance.now() + 300 + k * 110, dur = 1500;
+    if (calm) { b.textContent = fmt(to) + suf; return; }
+    b.textContent = '0' + suf;
+    (function f(t) {
+      const p = Math.min(1, Math.max(0, (t - t0) / dur));
+      b.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3)))) + suf;
+      if (p < 1 && sl.classList.contains('on')) requestAnimationFrame(f); else b.textContent = fmt(to) + suf;
+    })(performance.now());
+  });
+}
+
+function go(n, fromHash) {
+  n = Math.max(0, Math.min(N - 1, n));
+  if (n === cur) return;
+  const prev = slides[cur];
+  if (prev) prev.classList.remove('on');
+  cur = n;
+  const sl = slides[n];
+  void sl.offsetWidth;                 // restart the arrival animations every time
+  sl.classList.add('on');
+  sl.scrollTop = 0;
+  document.body.className = 't-' + sl.dataset.t;
+  $('#cnt').textContent = String(n + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+  $('#prog').style.width = ((n + 1) / N * 100) + '%';
+  $('#prev').disabled = n === 0; $('#next').disabled = n === N - 1;
+  countUp(sl);
+  // the film plays only while its slide is showing
+  if (n === 0 && !calm) { film.currentTime = 0; const p = film.play(); if (p && p.catch) p.catch(() => {}); }
+  else film.pause();
+  if (!fromHash) history.replaceState(null, '', '#' + (n + 1));
+  document.querySelectorAll('#ovGrid button').forEach((b, i) => b.classList.toggle('cur', i === n));
+}
+const next = () => go(cur + 1), prev = () => go(cur - 1);
+film.addEventListener('ended', () => { if (cur === 0) setTimeout(() => { if (cur === 0) next(); }, 900); });
+
+$('#next').onclick = next; $('#prev').onclick = prev;
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key;
+  if ($('#ov').classList.contains('on')) { if (k === 'Escape' || k === 'g' || k === 'o') ovOn(false); return; }
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') go(0); else if (k === 'End') go(N - 1);
+  else if (k === 'f') fs(); else if (k === 'g' || k === 'o') ovOn(true);
+});
+// swipe left or right; vertical moves scroll a tall slide on a phone
+let sx = 0, sy = 0, st = 0;
+addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+addEventListener('touchend', e => {
+  const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 700) dx < 0 ? next() : prev();
+}, { passive: true });
+// mouse wheel on a laptop: one slide per flick
+let wheelLock = 0;
+addEventListener('wheel', e => {
+  const sl = slides[cur]; if ($('#ov').classList.contains('on')) return;
+  if (sl.scrollHeight > sl.clientHeight + 4) return;     // let a tall slide scroll
+  if (Date.now() < wheelLock || Math.abs(e.deltaY) < 24) return;
+  wheelLock = Date.now() + 900; e.deltaY > 0 ? next() : prev();
+}, { passive: true });
+// links inside slides (#4 etc.)
+document.querySelectorAll('.sl a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(+a.getAttribute('href').slice(1) - 1); }));
+addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1), 10); if (h) go(h - 1, true); });
+
+// full screen
+function fs() {
+  const d = document;
+  if (!d.fullscreenElement && !d.webkitFullscreenElement) { const r = d.documentElement; (r.requestFullscreen || r.webkitRequestFullscreen || (() => {})).call(r); }
+  else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+}
+$('#fsBtn').onclick = fs;
+if (!document.documentElement.requestFullscreen && !document.documentElement.webkitRequestFullscreen) $('#fsBtn').style.display = 'none';
+
+// overview of every slide
+const ov = $('#ov'), og = $('#ovGrid');
+const bg = { dark: '#141012', red: '#d2202f', light: '#ffffff' };
+slides.forEach((sl, i) => {
+  const b = document.createElement('button');
+  const t = sl.classList.contains('blush') ? '#f8ebe8' : sl.classList.contains('s-film') ? '#e8e8e7' : bg[sl.dataset.t];
+  b.style.background = t; b.style.color = (sl.dataset.t === 'light') ? '#141012' : '#fff';
+  b.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b><span>${sl.dataset.name}</span>`;
+  b.onclick = () => { ovOn(false); go(i); };
+  og.append(b);
+});
+function ovOn(on) { ov.classList.toggle('on', on); if (on) og.querySelectorAll('button')[cur].focus(); }
+$('#gridBtn').onclick = () => ovOn(true); $('#ovX').onclick = () => ovOn(false);
+
+const start = parseInt(location.hash.slice(1), 10);
+go(start ? start - 1 : 0, true);
+</script>
+</body>
+</html>
