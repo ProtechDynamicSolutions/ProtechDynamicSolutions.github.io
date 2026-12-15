@@ -47,11 +47,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ring circle{fill:none;stroke-dasharray:1004;stroke-dashoffset:1004;transition:stroke-dashoffset 2.2s cubic-bezier(.6,.05,.2,1) .2s}
 .sl.on .ring circle{stroke-dashoffset:0}
 
-/* 1 film */
-.s-film{background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%);padding:0}
-.s-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-@media (max-aspect-ratio:9/16){.s-film video{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
-.s-film .hint{position:absolute;left:var(--px);bottom:calc(var(--py) - 4px);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mute)}
 
 /* 2 title */
 .s-title .logo{width:clamp(130px,15vw,230px)}
@@ -208,7 +203,7 @@ body.t-red .ctl{background:rgba(0,0,0,.14);box-shadow:none}
 /* ---------- phones ---------- */
 @media (max-width:760px){
   .sl{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:110px}
-  .s-film,.s-title,.s-sec,.s-end,.s-state{overflow:hidden}
+  .s-title,.s-sec,.s-end,.s-state{overflow:hidden}
   .ttl{font-size:clamp(32px,9.4vw,46px)}
   .toc,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
   .toc{row-gap:26px}
@@ -265,11 +260,6 @@ body.t-red .ctl{background:rgba(0,0,0,.14);box-shadow:none}
 
 <main class="deck" id="deck">
 
-  <section class="sl s-film" data-t="light" data-name="Opening film">
-    <video id="film" src="../2/intro.mp4" muted playsinline preload="auto" disablepictureinpicture aria-label="Red Penguin logo film"></video>
-    <span class="hint">Press the right arrow or swipe to begin</span>
-  </section>
-
   <section class="sl dark s-title" data-t="dark" data-name="Title">
     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" stroke="#d2202f" stroke-width="2.6" pathLength="1000" transform="rotate(-90 50 50)"/></svg>
     <img class="logo" data-a style="--d:0" src="../2/logo-xl-light.png" alt="Red Penguin">
@@ -281,10 +271,10 @@ body.t-red .ctl{background:rgba(0,0,0,.14);box-shadow:none}
   <section class="sl light" data-t="light" data-name="Contents">
     <h2 class="ttl cap" data-a>What's inside</h2>
     <div class="toc">
-      <a href="#4" data-a style="--d:1"><div class="n cap">01</div><hr><h3>The event</h3><p>The brief, the venue and the numbers</p></a>
-      <a href="#8" data-a style="--d:2"><div class="n cap">02</div><hr><h3>Staging &amp; production</h3><p>Stage, sound, lighting, seating and drape</p></a>
-      <a href="#11" data-a style="--d:3"><div class="n cap">03</div><hr><h3>On the day</h3><p>Load-in to clear-out</p></a>
-      <a href="#12" data-a style="--d:4"><div class="n cap">04</div><hr><h3>Quote</h3><p>What it costs and what is included</p></a>
+      <a href="#3" data-a style="--d:1"><div class="n cap">01</div><hr><h3>The event</h3><p>The brief, the venue and the numbers</p></a>
+      <a href="#7" data-a style="--d:2"><div class="n cap">02</div><hr><h3>Staging &amp; production</h3><p>Stage, sound, lighting, seating and drape</p></a>
+      <a href="#10" data-a style="--d:3"><div class="n cap">03</div><hr><h3>On the day</h3><p>Load-in to clear-out</p></a>
+      <a href="#11" data-a style="--d:4"><div class="n cap">04</div><hr><h3>Quote</h3><p>What it costs and what is included</p></a>
     </div>
     <div class="foot"><img src="../2/badge-red.png" alt="">Red Penguin</div>
   </section>
@@ -428,7 +418,7 @@ body.t-red .ctl{background:rgba(0,0,0,.14);box-shadow:none}
 <script>
 const $ = s => document.querySelector(s);
 const slides = [...document.querySelectorAll('.sl')];
-const N = slides.length, film = $('#film');
+const N = slides.length;
 const fmt = n => n.toLocaleString('en-IE');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let cur = -1;
@@ -475,14 +465,10 @@ function go(n, fromHash) {
   $('#prog').style.width = ((n + 1) / N * 100) + '%';
   $('#prev').disabled = n === 0; $('#next').disabled = n === N - 1;
   countUp(sl);
-  // the film plays only while its slide is showing
-  if (n === 0 && !calm) { film.currentTime = 0; const p = film.play(); if (p && p.catch) p.catch(() => {}); }
-  else film.pause();
   if (!fromHash) history.replaceState(null, '', '#' + (n + 1));
   document.querySelectorAll('#ovGrid button').forEach((b, i) => b.classList.toggle('cur', i === n));
 }
 const next = () => go(cur + 1), prev = () => go(cur - 1);
-film.addEventListener('ended', () => { if (cur === 0) setTimeout(() => { if (cur === 0) next(); }, 900); });
 
 $('#next').onclick = next; $('#prev').onclick = prev;
 addEventListener('keydown', e => {
@@ -527,7 +513,7 @@ const ov = $('#ov'), og = $('#ovGrid');
 const bg = { dark: '#141012', red: '#d2202f', light: '#ffffff' };
 slides.forEach((sl, i) => {
   const b = document.createElement('button');
-  const t = sl.classList.contains('blush') ? '#f8ebe8' : sl.classList.contains('s-film') ? '#e8e8e7' : bg[sl.dataset.t];
+  const t = sl.classList.contains('blush') ? '#f8ebe8' : bg[sl.dataset.t];
   b.style.background = t; b.style.color = (sl.dataset.t === 'light') ? '#141012' : '#fff';
   b.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b><span>${sl.dataset.name}</span>`;
   b.onclick = () => { ovOn(false); go(i); };
