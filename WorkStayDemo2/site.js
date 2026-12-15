@@ -94,6 +94,9 @@ addEventListener('DOMContentLoaded', () => {
     ['Carrickmacross', 'minor'], ['Armagh', 'minor'], ['Banbridge', 'minor'], ['Trim', 'minor']];
   const MINOR = new Set(LABELS.filter(l => l[1]).map(l => l[0]));
   const SIDE = { newgrange: 'left' };
+  // A property next door to another (mapAs) shares its pin and drive-time shapes; the pin label names both.
+  const MK = id => (BYID[id] && BYID[id].mapAs) || id;
+  const pinName = p => [p, ...PROPS.filter(o => o.mapAs === p.id)].map(o => esc(o.mapAs ? o.short : o.name)).join('<br>');
   function corridorSVG(vb, o) {
     const [x, y, w, h] = vb;
     const roads = Object.entries(C.roads).filter(([k, d]) => d && k !== 'M1').map(([, d]) => `<path class="road" d="${d}"/>`).join('');
@@ -123,15 +126,15 @@ addEventListener('DOMContentLoaded', () => {
       `<span class="cl air" data-reach="${REACH['Dublin Airport'] ?? 999}" style="${lbl(vb, C.places['Dublin Airport'])}"><svg class="ico"><use href="#i-plane"/></svg>Dublin Airport</span>` +
       `<div class="cchip"><span><small>Drive time</small><b>0 min</b></span><button type="button" class="replay" aria-label="Replay the drive-time map"><svg class="ico"><use href="#i-replay"/></svg></button></div>` +
       `<span class="cl shield" style="${lbl(vb, C.m1label)}">M1</span>` +
-      PROPS.filter(p => C.pins[p.id]).map(p => `<span class="cl prop ${SIDE[p.id] === 'left' ? 'left' : ''}" data-k="${p.id}" style="${lbl(vb, C.pins[p.id])}">${esc(p.name)}</span>`).join('');
+      PROPS.filter(p => C.pins[p.id]).map(p => `<span class="cl prop ${SIDE[p.id] === 'left' ? 'left' : ''}" data-k="${p.id}" style="${lbl(vb, C.pins[p.id])}">${pinName(p)}</span>`).join('');
     cmap.style.aspectRatio = `${C.w} / ${C.h}`;
     const st = document.createElement('style');
-    st.textContent = PROPS.map(p => `#cmap[data-prop=${p.id}] .p-${p.id}.b60{opacity:.2} #cmap[data-prop=${p.id}] .p-${p.id}.b30{opacity:.36}`).join('\n');
+    st.textContent = PROPS.map(p => `#cmap[data-prop=${p.id}] .p-${MK(p.id)}.b60{opacity:.2} #cmap[data-prop=${p.id}] .p-${MK(p.id)}.b30{opacity:.36}`).join('\n');
     document.head.appendChild(st);
 
     const segP = $('#segP');
     if (segP) segP.innerHTML = `<button type="button" data-p="all" aria-pressed="true">All</button>` +
-      PROPS.map(p => `<button type="button" data-p="${p.id}" aria-pressed="false">${esc(p.name)}</button>`).join('');
+      PROPS.map(p => `<button type="button" data-p="${p.id}" aria-pressed="false">${esc(PROPS.length > 3 ? p.short : p.name)}</button>`).join('');
     const ROWS = ['Drogheda', 'Dundalk', 'Navan', 'Newry', 'Dublin Airport', 'Dublin city', 'Belfast'];
     const ALIAS = { Dundalk: ['Dundalk', 'Dundalk town centre'] };
     const val = (p, r) => { for (const k of (ALIAS[r] || [r])) if (p.drive[k] != null) return p.drive[k]; return null; };
@@ -151,7 +154,7 @@ addEventListener('DOMContentLoaded', () => {
       if (growing) stopGrow();
       cmap.dataset.prop = p;
       $$('#segP button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
-      $$('.cpin, .cl.prop', cmap).forEach(n => n.classList.toggle('on', n.dataset.k === p));
+      $$('.cpin, .cl.prop', cmap).forEach(n => n.classList.toggle('on', n.dataset.k === MK(p)));
       if ($('#tbl')) table(p);
     };
     function stopGrow() { growing = false; cg.stop(); cg.show(60); cmap.dataset.prop = 'all'; }
