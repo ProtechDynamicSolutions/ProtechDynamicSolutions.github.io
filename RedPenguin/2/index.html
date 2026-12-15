@@ -6,12 +6,11 @@
 <title>Red Penguin | Event Production &amp; Management | Cork</title>
 <meta name="description" content="Red Penguin: staging, audio visual, lighting, seating, pipe and drape, display boards and furniture hire for events of 5 to 50,000 guests. Cork, Ireland.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1c1012">
+<meta name="theme-color" content="#e6e6e5">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" href="intro.mp4" as="video" type="video/mp4">
 <link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
@@ -30,7 +29,6 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
 body{background:var(--blush);color:var(--ink);font-family:var(--cond);font-size:17px;line-height:1.5;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body.locked{overflow:hidden;height:100svh}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -40,15 +38,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pill:hover{background:var(--ink);color:var(--blush);border-color:var(--ink)}
 .dark .pill:hover,.foot .pill:hover{background:var(--bone);color:var(--ox);border-color:var(--bone)}
 
-/* ---------- intro film ---------- */
-.intro{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%);clip-path:circle(150% at 50% 50%);transition:clip-path 1.15s cubic-bezier(.75,0,.2,1)}
-.intro.out{clip-path:circle(0% at 50% 50%)}
-.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-@media (max-aspect-ratio:9/16){.intro video{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
-.intro-ui{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 var(--pad);gap:12px}
-.intro .pill{color:var(--ink);background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgba(20,12,14,.35);min-height:44px;padding:0 20px;font-size:15px}
-.intro .bar{position:absolute;left:0;top:0;height:3px;background:var(--red);width:0}
 
 /* ---------- header ---------- */
 .hd{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);transition:color .35s,background .35s,transform .45s var(--ease)}
@@ -70,16 +59,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sheet .x{position:absolute;top:18px;right:var(--pad);min-height:44px;min-width:44px;font-size:20px}
 .sheet .meta{margin-top:30px;font-size:16px;line-height:1.7}
 
-/* ---------- hero (sticky giant logo) ---------- */
-.hero{position:relative;height:190svh;background:var(--ox);color:var(--bone)}
-.pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
-.hlogo{width:min(88vw,calc((100svh - 170px) * 2.07));will-change:transform,opacity;perspective:1200px}
-.tilt{transition:transform .5s var(--ease);transform-style:preserve-3d}
-.tilt img{width:100%;height:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.28)) drop-shadow(0 34px 50px rgba(0,0,0,.5));opacity:0}
-body.go .tilt img{animation:inflate 1.5s var(--ease) forwards}
-@keyframes inflate{0%{opacity:0;transform:scale(.55) translateY(8%);filter:blur(22px)}55%{opacity:1;transform:scale(1.05);filter:blur(0) drop-shadow(0 10px 0 rgba(0,0,0,.28)) drop-shadow(0 34px 50px rgba(0,0,0,.5))}78%{transform:scale(.985)}100%{opacity:1;transform:none;filter:drop-shadow(0 10px 0 rgba(0,0,0,.28)) drop-shadow(0 34px 50px rgba(0,0,0,.5))}}
-.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:max(66px,calc(env(safe-area-inset-bottom) + 50px));display:flex;justify-content:space-between;align-items:end;gap:20px;color:var(--mute-l);opacity:0;transition:opacity 1s .9s}
-body.go .hfoot{opacity:1}
+/* ---------- opening film: part of the page, scroll speeds it up ---------- */
+.film{position:relative;height:200svh;background:#e6e6e5}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%)}
+.pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+@media (max-aspect-ratio:9/16){.pin video{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
+.fbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(20,12,14,.08)}
+.fbar i{display:block;height:100%;width:0;background:var(--red)}
+.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:max(66px,calc(env(safe-area-inset-bottom) + 50px));display:flex;justify-content:space-between;align-items:end;gap:20px;color:var(--mute)}
 .hfoot .sc{display:flex;align-items:center;gap:10px}
 .hfoot .sc i{width:1.5px;height:34px;background:currentColor;position:relative;overflow:hidden}
 .hfoot .sc i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--red);animation:drip 1.8s infinite}
@@ -152,7 +140,7 @@ body.go .hfoot{opacity:1}
 .pill.solid:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* ---------- footer ---------- */
-.foot{background:var(--red);color:#fff;padding:clamp(40px,5vw,64px) var(--pad) 26px}
+.foot{background:var(--red);color:#fff;padding:clamp(40px,5vw,64px) var(--pad) 74px}
 .f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;max-width:1440px;margin:0 auto;font-size:18px;line-height:1.45}
 .f-grid > div:nth-child(2){text-align:center}
 .f-grid > div:nth-child(3){text-align:right}
@@ -163,6 +151,7 @@ body.go .hfoot{opacity:1}
 .f-low{max-width:1440px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.4);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .f-low .small{font-size:11px}
 .f-low nav{display:flex;gap:22px;flex-wrap:wrap}
+.f-low .credit{font-size:11px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .f-low button{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
 
 .demo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;background:rgba(20,12,14,.86);color:var(--bone);border-radius:999px;padding:9px 16px;font-size:12px;letter-spacing:.06em;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -194,8 +183,7 @@ body.go .hfoot{opacity:1}
   .hfoot .mid{display:none}
   .f-grid{grid-template-columns:1fr;gap:22px}
   .f-grid > div:nth-child(2),.f-grid > div:nth-child(3){text-align:left}
-  .hero{height:150svh}
-  .hlogo{width:88vw}
+  .film{height:175svh}
   .st h2{font-size:clamp(40px,12.4vw,64px)}
   .demo{font-size:11px;bottom:10px}
 }
@@ -205,17 +193,7 @@ body.go .hfoot{opacity:1}
 }
 </style>
 </head>
-<body class="locked">
-
-<!-- opening film: plays once per visit, skippable -->
-<div class="intro" id="intro" aria-label="Opening film">
-  <div class="bar" id="ivBar"></div>
-  <video id="iv" src="intro.mp4" muted playsinline preload="auto"></video>
-  <div class="intro-ui">
-    <button class="pill" id="ivSound" aria-pressed="false">Sound on</button>
-    <button class="pill" id="ivSkip">Skip intro</button>
-  </div>
-</div>
+<body>
 
 <header class="hd" id="hd">
   <a href="#top" class="lg" aria-label="Red Penguin home"><img class="l" src="logo-xl-light.png" alt="Red Penguin"><img class="d" src="logo-xl.png" alt=""></a>
@@ -229,9 +207,10 @@ body.go .hfoot{opacity:1}
 </div>
 
 <main>
-<section class="hero" id="top" data-theme="dark">
+<section class="film" id="top" data-theme="light">
   <div class="pin">
-    <div class="hlogo" id="hlogo"><div class="tilt" id="tilt"><img src="logo-xl-light.png" alt="Red Penguin" width="1961" height="946"></div></div>
+    <video id="iv" src="intro.mp4" muted autoplay playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Red Penguin logo film"></video>
+    <div class="fbar" aria-hidden="true"><i id="ivBar"></i></div>
     <div class="hfoot small">
       <span>Event Production &amp; Management &middot; Cork</span>
       <span class="mid">Staging &middot; Audio Visual &middot; Lighting &middot; Seating &middot; Drape</span>
@@ -345,7 +324,7 @@ body.go .hfoot{opacity:1}
   <div class="f-big"><img src="logo-xl-light.png" alt="" loading="lazy" style="filter:brightness(0) invert(1)"></div>
   <div class="f-low">
     <span class="small">&copy; <span id="yr"></span> Red Penguin. All rights reserved.</span>
-    <nav><button id="replay">Replay intro</button></nav>
+    <nav><button id="replay">Replay intro</button><a class="small credit" href="https://peterjduggan.com" target="_blank" rel="noopener">Website by Peter J Duggan Productions</a></nav>
   </div>
 </footer>
 
@@ -383,38 +362,23 @@ document.querySelectorAll('.words').forEach(h => {
   walk(h);
 });
 
-/* ---------- opening film ---------- */
-const intro = $('#intro'), iv = $('#iv');
-let introDone = false, stallT;
-function start() { document.body.classList.add('go'); }
-function finish() {
-  if (introDone) return; introDone = true; clearTimeout(stallT);
-  try { sessionStorage.setItem('rp2-intro', '1'); } catch (e) {}
-  intro.classList.add('out');
-  document.body.classList.remove('locked');
-  setTimeout(start, 350);
-  setTimeout(() => { intro.style.display = 'none'; iv.pause(); }, 1250);
-}
-function playIntro() {
-  introDone = false; scrollTo(0, 0);
-  document.body.classList.remove('go'); document.body.classList.add('locked');
-  intro.style.display = ''; intro.classList.remove('out');
-  iv.currentTime = 0;
-  const p = iv.play();
-  if (p && p.catch) p.catch(finish);          // autoplay refused: go straight to the site
-  stallT = setTimeout(() => { if (iv.currentTime < 0.3) finish(); }, 4000);   // slow connection: don't keep them waiting
-}
-iv.addEventListener('ended', () => setTimeout(finish, 450));
-iv.addEventListener('timeupdate', () => { $('#ivBar').style.width = (iv.currentTime / (iv.duration || 10) * 100) + '%'; });
-$('#ivSkip').onclick = finish;
-$('#ivSound').onclick = e => { iv.muted = !iv.muted; e.currentTarget.textContent = iv.muted ? 'Sound on' : 'Sound off'; e.currentTarget.setAttribute('aria-pressed', String(!iv.muted)); };
-addEventListener('keydown', e => { if (!introDone && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); finish(); } });
-$('#replay').onclick = () => { iv.muted = true; $('#ivSound').textContent = 'Sound on'; playIntro(); };
-
-let seen = false; try { seen = sessionStorage.getItem('rp2-intro') === '1'; } catch (e) {}
-if (/[?&]intro=1/.test(location.search)) seen = false;
-if (seen || calm) { introDone = true; intro.style.display = 'none'; document.body.classList.remove('locked'); start(); }
-else playIntro();
+/* ---------- opening film: plays by itself, scrolling down speeds it up ---------- */
+const iv = $('#iv'), ivBar = $('#ivBar');
+iv.muted = true;                                   // never any sound
+let boost = 0, rate = 1;
+const tryPlay = () => { if (iv.paused && !iv.ended) { const p = iv.play(); if (p && p.catch) p.catch(() => {}); } };
+if (!calm) tryPlay();
+// phones in low-power mode refuse autoplay: start on the first touch or scroll instead
+['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(t => addEventListener(t, () => { if (!calm) tryPlay(); }, { passive: true, once: true }));
+iv.addEventListener('timeupdate', () => { ivBar.style.width = (iv.currentTime / (iv.duration || 10) * 100) + '%'; });
+iv.addEventListener('ended', () => { ivBar.style.width = '100%'; });
+(function speed() {
+  boost *= .93;                                    // eases back to normal speed when scrolling stops
+  const want = Math.min(8, 1 + boost);
+  if (Math.abs(want - rate) > .04) { rate = want; try { iv.playbackRate = rate; } catch (e) {} }
+  requestAnimationFrame(speed);
+})();
+$('#replay').onclick = () => { scrollTo({ top: 0 }); iv.currentTime = 0; tryPlay(); };
 
 /* ---------- menu sheet (phone) ---------- */
 const sheet = $('#sheet');
@@ -422,14 +386,6 @@ const sheetOn = on => { sheet.classList.toggle('on', on); sheet.setAttribute('ar
 $('#menuBtn').onclick = () => sheetOn(true);
 $('#sheetX').onclick = () => sheetOn(false);
 sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sheetOn(false)));
-
-/* ---------- logo tilt (mouse) ---------- */
-const tilt = $('#tilt');
-if (fine && !calm) addEventListener('mousemove', e => {
-  if (scrollY > innerHeight) return;
-  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-  tilt.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
-});
 
 /* ---------- service photo follows the cursor ---------- */
 const fl = $('#float'), flImg = fl.querySelector('img');
@@ -447,8 +403,8 @@ if (fine) {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.rv, .card').forEach(x => io.observe(x));
 
-/* ---------- scroll: hero logo, header colour, word reveal, parallax ---------- */
-const hero = $('#top'), hlogo = $('#hlogo'), hd = $('#hd');
+/* ---------- scroll: film speed, header colour, word reveal, parallax ---------- */
+const film = $('#top'), hd = $('#hd');
 const themed = [...document.querySelectorAll('[data-theme]')];
 const words = [...document.querySelectorAll('.words')].map(h => ({ h, ws: [...h.querySelectorAll('.w')] }));
 const cards = [...document.querySelectorAll('.card[data-speed]')];
@@ -456,11 +412,9 @@ let lastY = 0, ticking = false;
 function frame() {
   ticking = false;
   const y = scrollY, vh = innerHeight;
-  // giant logo shrinks and lifts away as you scroll through the hero
-  const p = Math.min(1, Math.max(0, y / Math.max(1, hero.offsetHeight - vh)));
-  if (!calm) {
-    hlogo.style.transform = `translateY(${-p * 10}vh) scale(${1 - .38 * p})`;
-  }
+  // scrolling down through the film makes it play faster
+  const dy = y - lastY;
+  if (dy > 0 && y < film.offsetHeight) { boost = Math.min(7, boost + dy / 45); tryPlay(); }
   // header: light or dark to suit the section under it; tucks away while scrolling down
   const under = themed.find(s => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
   hd.classList.toggle('light', !!under && under.dataset.theme === 'light');
