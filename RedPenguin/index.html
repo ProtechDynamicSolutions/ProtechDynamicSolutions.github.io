@@ -22,7 +22,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--bone);font-family:var(--display);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}
+body{background:var(--ink);color:var(--bone);font-family:var(--display);font-size:17px;line-height:1.55;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -125,11 +126,11 @@ section{position:relative}
 .sec-head p{max-width:420px;color:#c9c5bd}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.stat{padding:36px 24px 32px 0;border-right:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stat{padding:36px 24px 32px 0;border-right:1px solid var(--line);min-width:0}
 .stat:last-child{border-right:0}
 .stat+.stat{padding-left:24px}
-.stat .n{font-size:clamp(44px,6vw,92px);font-weight:900;font-stretch:120%;line-height:1;letter-spacing:-.03em}
+.stat .n{font-size:clamp(44px,6vw,92px);font-weight:900;font-stretch:120%;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat .n sup{font-size:.4em;color:var(--red);vertical-align:top;margin-left:4px}
 .stat p{margin-top:10px;color:var(--mute);font-size:15px;max-width:22ch}
 
@@ -276,7 +277,7 @@ footer a:hover{color:var(--bone)}
   .burger{display:block}
   .plan-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
   .stage{position:relative;top:0}
-  .stats{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(3){padding-left:0;border-top:1px solid var(--line)}
   .stat:nth-child(4){border-top:1px solid var(--line)}
@@ -300,6 +301,7 @@ footer a:hover{color:var(--bone)}
   .fields{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .stat{padding:26px 14px 24px 0}
+  .stat .n{font-size:min(9.6vw,44px)}
   .stat+.stat{padding-left:14px}
   .stat:nth-child(3){padding-left:0}
   .logo img{height:38px}
@@ -514,7 +516,7 @@ footer a:hover{color:var(--bone)}
   <div class="lb-box"><img id="lbImg" alt=""><div><span class="mono kicker" id="lbTag"></span><h3 id="lbT"></h3><p id="lbP"></p><a class="btn btn-red" id="lbA" target="_blank" rel="noopener">Full gallery <span class="arr">&rarr;</span></a></div></div>
 </div>
 
-<a class="demo mono" href="compare.html"><b>Concept demo</b> &middot; see before &amp; after <span class="red">&rarr;</span></a>
+<a class="demo mono" href="2/"><b>Concept demo 1</b> &middot; see demo 2 <span class="red">&rarr;</span></a>
 
 <script>
 /* ---------- content (all from redpenguin.ie) ---------- */

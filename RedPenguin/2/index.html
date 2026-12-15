@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Penguin | Event Production &amp; Management | Cork</title>
+<meta name="description" content="Red Penguin: staging, audio visual, lighting, seating, pipe and drape, display boards and furniture hire for events of 5 to 50,000 guests. Cork, Ireland.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c1012">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="intro.mp4" as="video" type="video/mp4">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --ox:#1c1012;        /* deep oxblood black */
+  --ox-2:#2a191c;
+  --blush:#f8ebe8;
+  --ink:#140c0e;
+  --red:#e3051b;
+  --bone:#f4f1ec;
+  --mute:rgba(20,12,14,.6);
+  --mute-l:rgba(244,241,236,.62);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --cond:'Archivo',system-ui,sans-serif;
+  --pad:clamp(18px,3.2vw,46px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:var(--blush);color:var(--ink);font-family:var(--cond);font-size:17px;line-height:1.5;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100svh}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.cap{font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
+.small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:999px;min-height:44px;padding:0 22px;font-size:16px;font-weight:500;line-height:1;transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
+.pill:hover{background:var(--ink);color:var(--blush);border-color:var(--ink)}
+.dark .pill:hover,.foot .pill:hover{background:var(--bone);color:var(--ox);border-color:var(--bone)}
+
+/* ---------- intro film ---------- */
+.intro{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%);clip-path:circle(150% at 50% 50%);transition:clip-path 1.15s cubic-bezier(.75,0,.2,1)}
+.intro.out{clip-path:circle(0% at 50% 50%)}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+@media (max-aspect-ratio:9/16){.intro video{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
+.intro-ui{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 var(--pad);gap:12px}
+.intro .pill{color:var(--ink);background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgba(20,12,14,.35);min-height:44px;padding:0 20px;font-size:15px}
+.intro .bar{position:absolute;left:0;top:0;height:3px;background:var(--red);width:0}
+
+/* ---------- header ---------- */
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);transition:color .35s,background .35s,transform .45s var(--ease)}
+.hd .lg{position:relative;width:clamp(96px,8.4vw,128px);aspect-ratio:1961/946}
+.hd .lg img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s}
+.hd .lg .d{opacity:0}
+.hd.light .lg .l{opacity:0}.hd.light .lg .d{opacity:1}
+.hd{color:var(--bone)}
+.hd.light{color:var(--ink)}
+.hd nav{display:flex;gap:clamp(18px,2.4vw,36px)}
+.hd nav a{font-size:clamp(18px,1.6vw,24px);position:relative}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hd.hide{transform:translateY(-110%)}
+.menu-btn{display:none;min-height:44px;min-width:44px;font-size:20px}
+.sheet{position:fixed;inset:0;z-index:60;background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:90px var(--pad) 40px;gap:4px;transform:translateY(-100%);transition:transform .6s cubic-bezier(.75,0,.2,1)}
+.sheet.on{transform:none}
+.sheet a.cap{font-size:clamp(64px,19vw,120px)}
+.sheet .x{position:absolute;top:18px;right:var(--pad);min-height:44px;min-width:44px;font-size:20px}
+.sheet .meta{margin-top:30px;font-size:16px;line-height:1.7}
+
+/* ---------- hero (sticky giant logo) ---------- */
+.hero{position:relative;height:190svh;background:var(--ox);color:var(--bone)}
+.pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.hlogo{width:min(88vw,calc((100svh - 170px) * 2.07));will-change:transform,opacity;perspective:1200px}
+.tilt{transition:transform .5s var(--ease);transform-style:preserve-3d}
+.tilt img{width:100%;height:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.28)) drop-shadow(0 34px 50px rgba(0,0,0,.5));opacity:0}
+body.go .tilt img{animation:inflate 1.5s var(--ease) forwards}
+@keyframes inflate{0%{opacity:0;transform:scale(.55) translateY(8%);filter:blur(22px)}55%{opacity:1;transform:scale(1.05);filter:blur(0) drop-shadow(0 10px 0 rgba(0,0,0,.28)) drop-shadow(0 34px 50px rgba(0,0,0,.5))}78%{transform:scale(.985)}100%{opacity:1;transform:none;filter:drop-shadow(0 10px 0 rgba(0,0,0,.28)) drop-shadow(0 34px 50px rgba(0,0,0,.5))}}
+.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:max(66px,calc(env(safe-area-inset-bottom) + 50px));display:flex;justify-content:space-between;align-items:end;gap:20px;color:var(--mute-l);opacity:0;transition:opacity 1s .9s}
+body.go .hfoot{opacity:1}
+.hfoot .sc{display:flex;align-items:center;gap:10px}
+.hfoot .sc i{width:1.5px;height:34px;background:currentColor;position:relative;overflow:hidden}
+.hfoot .sc i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--red);animation:drip 1.8s infinite}
+@keyframes drip{to{top:100%}}
+
+/* ---------- statement ---------- */
+.st{padding:clamp(110px,16vw,220px) var(--pad) clamp(70px,10vw,140px);text-align:center}
+.st h2{font-size:clamp(46px,7.6vw,128px);max-width:14ch;margin:0 auto}
+.st h2 .w{display:inline-block;opacity:.12;transition:opacity .25s linear}
+.st h2 .w.on{opacity:1}
+.st h2 .red{color:var(--red)}
+.st .pill{margin-top:40px}
+
+/* ---------- work grid (staggered) ---------- */
+.work{padding:0 var(--pad) clamp(40px,6vw,90px);max-width:1440px;margin:0 auto}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,30px);margin-bottom:clamp(70px,9vw,140px);align-items:start}
+.card{display:block;position:relative;will-change:transform}
+.card .ph{overflow:hidden;position:relative;background:#e9d8d4;clip-path:inset(12% 0 0 0);transition:clip-path 1.2s var(--ease)}
+.card.in .ph{clip-path:inset(0)}
+.card img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 1.6s var(--ease)}
+.card.in img{transform:scale(1.001)}
+.card:hover img{transform:scale(1.045);transition-duration:.9s}
+.cap-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px}
+.cap-row b{font-size:clamp(20px,1.7vw,26px);font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:1}
+.cap-row span{font-size:15px;letter-spacing:.02em;text-align:right}
+.card:hover .cap-row span{color:var(--red)}
+.l1{grid-column:1/6}.r1{grid-column:8/12}.c1{grid-column:4/10}
+.l2{grid-column:1/6}.r2{grid-column:7/13;margin-top:clamp(40px,8vw,120px)}
+.r3{grid-column:8/13;margin-top:clamp(30px,6vw,90px)}
+.t45 .ph{aspect-ratio:4/5}.t11 .ph{aspect-ratio:1/1.08}.w32 .ph{aspect-ratio:3/2}.w16 .ph{aspect-ratio:16/10}
+
+/* ---------- services ---------- */
+.dark{background:var(--ox);color:var(--bone)}
+.svc{padding:clamp(90px,11vw,170px) var(--pad);position:relative}
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(30px,5vw,70px);max-width:1440px;margin-inline:auto}
+.svc-head h2{font-size:clamp(56px,9vw,150px)}
+.svc-head p{max-width:34ch;color:var(--mute-l);font-size:17px}
+.svc ul{list-style:none;max-width:1440px;margin:0 auto;border-top:1px solid rgba(244,241,236,.16)}
+.svc li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,34ch);align-items:center;gap:20px;padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid rgba(244,241,236,.16);cursor:default}
+.svc li .n{font-size:13px;color:var(--mute-l);font-weight:600;letter-spacing:.1em}
+.svc li h3{font-size:clamp(44px,7.4vw,124px);transition:color .35s,transform .5s var(--ease);transform-origin:left}
+.svc li p{color:var(--mute-l);font-size:16px;transition:color .35s}
+.svc li:hover h3{color:var(--red);transform:translateX(14px)}
+.svc li:hover p{color:var(--bone)}
+.float{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;pointer-events:none;z-index:40;overflow:hidden;border-radius:4px;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-5deg);transition:opacity .3s,transform .45s var(--ease)}
+.float.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.float img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- about ---------- */
+.about{padding:clamp(100px,13vw,200px) var(--pad) clamp(60px,8vw,110px);max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,1fr) minmax(0,6fr);align-items:start}
+.ab-ph{position:relative}
+.ab-ph .a{width:78%;aspect-ratio:10/11;object-fit:cover}
+.ab-ph .b{width:52%;aspect-ratio:10/11;object-fit:cover;margin:-30% 0 0 auto;position:relative;border:8px solid var(--blush)}
+.ab-tx{grid-column:3}
+.ab-tx h2{font-size:clamp(46px,6vw,100px);margin:18px 0 28px}
+.ab-tx p{font-size:clamp(17px,1.35vw,20px);margin-bottom:18px;max-width:46ch}
+.ab-tx .pill{margin-top:14px}
+.clients{padding:0 var(--pad) clamp(90px,12vw,170px);text-align:center;max-width:1300px;margin:0 auto}
+.clients .small{margin-bottom:26px;display:block;color:var(--mute)}
+.clients p{font-size:clamp(28px,4.2vw,64px);line-height:1.04}
+.clients p i{font-style:normal;color:var(--red);padding:0 .18em}
+
+/* ---------- talk ---------- */
+.talk{padding:clamp(90px,12vw,170px) var(--pad);text-align:center;border-top:1px solid rgba(20,12,14,.12)}
+.talk h2{font-size:clamp(70px,15vw,250px);line-height:.82}
+.talk p{max-width:44ch;margin:30px auto 0;font-size:clamp(17px,1.4vw,20px)}
+.talk .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.talk .pill{min-height:48px;padding:0 24px;font-size:17px}
+.pill.solid{background:var(--red);color:#fff;border-color:var(--red)}
+.pill.solid:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- footer ---------- */
+.foot{background:var(--red);color:#fff;padding:clamp(40px,5vw,64px) var(--pad) 26px}
+.f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;max-width:1440px;margin:0 auto;font-size:18px;line-height:1.45}
+.f-grid > div:nth-child(2){text-align:center}
+.f-grid > div:nth-child(3){text-align:right}
+.f-grid a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.f-grid a:hover{text-decoration-thickness:2px}
+.f-big{max-width:1440px;margin:clamp(40px,6vw,80px) auto 0}
+.f-big img{width:100%;height:auto}
+.f-low{max-width:1440px;margin:28px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.4);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.f-low .small{font-size:11px}
+.f-low nav{display:flex;gap:22px;flex-wrap:wrap}
+.f-low button{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+
+.demo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;background:rgba(20,12,14,.86);color:var(--bone);border-radius:999px;padding:9px 16px;font-size:12px;letter-spacing:.06em;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.demo b{font-weight:700}
+.demo span{color:#ff4d5e}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .about{grid-template-columns:1fr}
+  .ab-tx{grid-column:1;margin-top:60px}
+  .svc li{grid-template-columns:34px minmax(0,1fr);row-gap:6px}
+  .svc li p{grid-column:2}
+  .svc-head{flex-direction:column;align-items:start}
+  .float{display:none}
+}
+@media (max-width:700px){
+  .hd nav{display:none}
+  .menu-btn{display:block}
+  .hd{padding:14px var(--pad)}
+  .row{display:block;margin-bottom:0}
+  .card{margin-bottom:58px}
+  .l1,.l2{width:86%}
+  .r1,.r2,.r3{width:78%;margin-left:auto;margin-top:0}
+  .c1{width:100%}
+  .cap-row b{font-size:20px}
+  .cap-row span{font-size:14px}
+  .hfoot .mid{display:none}
+  .f-grid{grid-template-columns:1fr;gap:22px}
+  .f-grid > div:nth-child(2),.f-grid > div:nth-child(3){text-align:left}
+  .hero{height:150svh}
+  .hlogo{width:88vw}
+  .st h2{font-size:clamp(40px,12.4vw,64px)}
+  .demo{font-size:11px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv,.card .ph,.card img{opacity:1;transform:none;clip-path:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- opening film: plays once per visit, skippable -->
+<div class="intro" id="intro" aria-label="Opening film">
+  <div class="bar" id="ivBar"></div>
+  <video id="iv" src="intro.mp4" muted playsinline preload="auto"></video>
+  <div class="intro-ui">
+    <button class="pill" id="ivSound" aria-pressed="false">Sound on</button>
+    <button class="pill" id="ivSkip">Skip intro</button>
+  </div>
+</div>
+
+<header class="hd" id="hd">
+  <a href="#top" class="lg" aria-label="Red Penguin home"><img class="l" src="logo-xl-light.png" alt="Red Penguin"><img class="d" src="logo-xl.png" alt=""></a>
+  <nav class="cap" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="menu-btn cap" id="menuBtn" aria-label="Open menu">Menu</button>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <button class="x cap" id="sheetX" aria-label="Close menu">Close</button>
+  <a class="cap" href="#work">Work</a><a class="cap" href="#services">Services</a><a class="cap" href="#about">About</a><a class="cap" href="#contact">Contact</a>
+  <div class="meta"><a href="tel:+353214318480">(021) 431 8480</a><br><a href="mailto:info@redpenguin.ie">info@redpenguin.ie</a></div>
+</div>
+
+<main>
+<section class="hero" id="top" data-theme="dark">
+  <div class="pin">
+    <div class="hlogo" id="hlogo"><div class="tilt" id="tilt"><img src="logo-xl-light.png" alt="Red Penguin" width="1961" height="946"></div></div>
+    <div class="hfoot small">
+      <span>Event Production &amp; Management &middot; Cork</span>
+      <span class="mid">Staging &middot; Audio Visual &middot; Lighting &middot; Seating &middot; Drape</span>
+      <span class="sc">Scroll <i></i></span>
+    </div>
+  </div>
+</section>
+
+<section class="st" data-theme="light">
+  <h2 class="cap words" id="st1">Unforgettable events for 5 or <span class="red">50,000</span> guests</h2>
+</section>
+
+<section class="work" id="work" data-theme="light">
+  <div class="row">
+    <a class="card l1 t45" data-speed="-.04" href="https://www.redpenguin.ie/cork-arc-gallery" target="_blank" rel="noopener">
+      <div class="ph"><img src="../img/arc.jpg" alt="Cork Arc Ball at the Clayton Hotel" loading="lazy" decoding="async" style="object-position:58% 50%"></div>
+      <div class="cap-row"><b>Clayton Hotel</b><span>Cork Arc Ball</span></div>
+    </a>
+    <a class="card r1 t11" data-speed=".06" href="https://www.redpenguin.ie/copy-of-live-at-the-marquee-concerts" target="_blank" rel="noopener">
+      <div class="ph"><img src="../img/keanes.jpg" alt="Keanes New Collection at Cork City Gaol" loading="lazy" decoding="async" style="object-position:30% 50%"></div>
+      <div class="cap-row"><b>Cork City Gaol</b><span>Keanes New Collection</span></div>
+    </a>
+  </div>
+  <div class="row">
+    <a class="card c1 w32" data-speed=".02" href="https://www.redpenguin.ie/musgraves-ball-gallery" target="_blank" rel="noopener">
+      <div class="ph"><img src="../img/ball.jpg" alt="Musgrave Ball entrance" loading="lazy" decoding="async"></div>
+      <div class="cap-row"><b>Musgrave</b><span>Ball</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="st" data-theme="light" style="padding-top:clamp(40px,6vw,80px)">
+  <h2 class="cap words" id="st2">In any event, talk to the <span class="red">Red Penguin.</span></h2>
+  <a href="#about" class="pill">About us</a>
+</section>
+
+<section class="work" data-theme="light" style="padding-top:clamp(70px,9vw,130px)">
+  <div class="row">
+    <a class="card l2 t45" data-speed="-.03" href="https://www.redpenguin.ie/beyond-iot-conference" target="_blank" rel="noopener">
+      <div class="ph"><img src="../img/wonka.jpg" alt="Willy Wonka night for Musgrave" loading="lazy" decoding="async" style="object-position:52% 50%"></div>
+      <div class="cap-row"><b>Musgraves</b><span>Wonka</span></div>
+    </a>
+    <a class="card r2 w16" data-speed=".07" href="https://www.redpenguin.ie/copy-of-tudor" target="_blank" rel="noopener">
+      <div class="ph"><img src="../img/mtu.jpg" alt="MTU Open Day" loading="lazy" decoding="async"></div>
+      <div class="cap-row"><b>MTU</b><span>Open Day</span></div>
+    </a>
+  </div>
+  <div class="row">
+    <a class="card c1 w32" data-speed=".02" href="https://www.redpenguin.ie/indie-festival-gallery" target="_blank" rel="noopener">
+      <div class="ph"><img src="../img/indie.jpg" alt="Independence Festival at Virgin Media Park" loading="lazy" decoding="async"></div>
+      <div class="cap-row"><b>Virgin Media Park</b><span>Indie Festival</span></div>
+    </a>
+  </div>
+  <div class="row">
+    <a class="card l1 w32" data-speed="-.03" href="https://www.redpenguin.ie/copy-5-of-an-evening-at-the-quad" target="_blank" rel="noopener">
+      <div class="ph"><img src="../img/quad.jpg" alt="A Summer's Evening on the Quad at UCC" loading="lazy" decoding="async"></div>
+      <div class="cap-row"><b>UCC</b><span>A Summer's Evening on the Quad</span></div>
+    </a>
+    <a class="card r3 t45" data-speed=".06" href="https://www.redpenguin.ie/christmas-at-cork-airport" target="_blank" rel="noopener">
+      <div class="ph"><img src="../img/airport.jpg" alt="Christmas at Cork Airport" loading="lazy" decoding="async" style="object-position:30% 50%"></div>
+      <div class="cap-row"><b>Cork Airport</b><span>Christmas</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="svc dark" id="services" data-theme="dark">
+  <div class="svc-head">
+    <h2 class="cap rv">Services</h2>
+    <p class="rv">We are very proud of the work we do here at Red Penguin. Below is a selection of our services.</p>
+  </div>
+  <ul id="svcList"></ul>
+  <div class="float" id="float"><img alt=""></div>
+</section>
+
+<section class="about" id="about" data-theme="light">
+  <div class="ab-ph rv">
+    <img class="a" src="../img/about1.jpg" alt="Red Penguin ballroom set-up" loading="lazy">
+    <img class="b" src="../img/about2.jpg" alt="Red Penguin stage and screens" loading="lazy">
+  </div>
+  <div class="ab-tx rv">
+    <span class="small">About Red</span>
+    <h2 class="cap">When it comes to event setups, we geek out.</h2>
+    <p>Red Penguin has over 20 years' experience in creating awesome events.</p>
+    <p>Our experienced team of professionals can take your event from a rough idea scribbled on a napkin to a highly polished professional experience for your visitors. Don't settle for a drab experience for your event. WOW your visitors by bringing in the pros.</p>
+    <p>We cater for events and shows of all sizes across Ireland. Our team of skilled event designers and technicians have the skills and experience to wow your visitors.</p>
+    <a href="#contact" class="pill">Get in touch</a>
+  </div>
+</section>
+
+<section class="clients" data-theme="light">
+  <span class="small">Meet some of our clients</span>
+  <p class="cap rv" id="clientList"></p>
+</section>
+
+<section class="talk" id="contact" data-theme="light">
+  <h2 class="cap rv">Let's talk!</h2>
+  <p class="rv">Have an event in mind or just want to enquire about our services? We are always happy to chat over a complimentary coffee.</p>
+  <div class="ctas rv">
+    <a class="pill solid" href="mailto:info@redpenguin.ie?subject=Event%20enquiry">info@redpenguin.ie</a>
+    <a class="pill" href="tel:+353214318480">(021) 431 8480</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-theme="red">
+  <div class="f-grid">
+    <div><a href="https://www.google.com/maps/search/?api=1&amp;query=Monahan+Road+Business+Park+Cork+T12+X239" target="_blank" rel="noopener">Unit 18 Monahan Road Business Park,<br>Monahan Rd, Ballintemple,<br>Cork, T12 X239</a></div>
+    <div><a href="tel:+353214318480">(021) 431 8480</a><br><a href="mailto:info@redpenguin.ie">info@redpenguin.ie</a></div>
+    <div><a href="https://www.instagram.com/redpenguincork" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/redpenguincork/" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.linkedin.com/company/red-penguincork" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="f-big"><img src="logo-xl-light.png" alt="" loading="lazy" style="filter:brightness(0) invert(1)"></div>
+  <div class="f-low">
+    <span class="small">&copy; <span id="yr"></span> Red Penguin. All rights reserved.</span>
+    <nav><button id="replay">Replay intro</button></nav>
+  </div>
+</footer>
+
+<a class="demo" href="../"><b>Concept demo 2</b> &middot; see demo 1 <span>&rarr;</span></a>
+
+<script>
+/* ---------- content: wording from redpenguin.ie ---------- */
+const SERVICES = [
+  ['Staging', 'indie', 'An extensive selection of staging in our Cork city warehouse, from small stages for intimate events to covered staging for festivals. All of our range is available for dry hire.'],
+  ['Audio visual', 'wonka', 'No event is complete without sound. We can provide a full PA system for any event you are planning, be it large or small.'],
+  ['Lighting', 'arc', 'Lighting is easy to get wrong and difficult to get right. We have in stock a wide range of event and party lighting.'],
+  ['Seating', 'mtu', 'We can cater for as few as 15 people, and we have provided seating for 20,000.'],
+  ['Pipe & drape', 'ball', 'Define areas within a venue, separate them or create a backdrop that makes a great first impression.'],
+  ['Display boards', 'quad', 'Portable display systems for schools and colleges, trade shows, conference and exhibition displays.'],
+  ['Furniture hire', 'airport', 'Furniture to finish the room, delivered and collected with the rest of your kit.'],
+];
+const CLIENTS = ['Musgrave','UCC','MTU','Cork Airport','Jaguar Land Rover','Aiken','Cork City Council','Cork County Council','Enterprise Ireland','Irish Examiner','Echo Live','Dairygold','Teagasc','Enable Ireland','Live at the Marquee'];
+
+const $ = s => document.querySelector(s);
+$('#yr').textContent = new Date().getFullYear();
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* services list */
+$('#svcList').innerHTML = SERVICES.map(([t, p, d], i) =>
+  `<li class="rv" data-p="../img/${p}.jpg"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3 class="cap">${t.replace('&', '&amp;')}</h3><p>${d}</p></li>`).join('');
+$('#clientList').innerHTML = CLIENTS.map(c => `<span style="white-space:nowrap">${c}</span>`).join('<i>&bull;</i> ');
+
+/* split statements into words for the scroll reveal */
+document.querySelectorAll('.words').forEach(h => {
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s); } }); c.replaceWith(f); }
+    else walk(c);
+  });
+  walk(h);
+});
+
+/* ---------- opening film ---------- */
+const intro = $('#intro'), iv = $('#iv');
+let introDone = false, stallT;
+function start() { document.body.classList.add('go'); }
+function finish() {
+  if (introDone) return; introDone = true; clearTimeout(stallT);
+  try { sessionStorage.setItem('rp2-intro', '1'); } catch (e) {}
+  intro.classList.add('out');
+  document.body.classList.remove('locked');
+  setTimeout(start, 350);
+  setTimeout(() => { intro.style.display = 'none'; iv.pause(); }, 1250);
+}
+function playIntro() {
+  introDone = false; scrollTo(0, 0);
+  document.body.classList.remove('go'); document.body.classList.add('locked');
+  intro.style.display = ''; intro.classList.remove('out');
+  iv.currentTime = 0;
+  const p = iv.play();
+  if (p && p.catch) p.catch(finish);          // autoplay refused: go straight to the site
+  stallT = setTimeout(() => { if (iv.currentTime < 0.3) finish(); }, 4000);   // slow connection: don't keep them waiting
+}
+iv.addEventListener('ended', () => setTimeout(finish, 450));
+iv.addEventListener('timeupdate', () => { $('#ivBar').style.width = (iv.currentTime / (iv.duration || 10) * 100) + '%'; });
+$('#ivSkip').onclick = finish;
+$('#ivSound').onclick = e => { iv.muted = !iv.muted; e.currentTarget.textContent = iv.muted ? 'Sound on' : 'Sound off'; e.currentTarget.setAttribute('aria-pressed', String(!iv.muted)); };
+addEventListener('keydown', e => { if (!introDone && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); finish(); } });
+$('#replay').onclick = () => { iv.muted = true; $('#ivSound').textContent = 'Sound on'; playIntro(); };
+
+let seen = false; try { seen = sessionStorage.getItem('rp2-intro') === '1'; } catch (e) {}
+if (/[?&]intro=1/.test(location.search)) seen = false;
+if (seen || calm) { introDone = true; intro.style.display = 'none'; document.body.classList.remove('locked'); start(); }
+else playIntro();
+
+/* ---------- menu sheet (phone) ---------- */
+const sheet = $('#sheet');
+const sheetOn = on => { sheet.classList.toggle('on', on); sheet.setAttribute('aria-hidden', String(!on)); };
+$('#menuBtn').onclick = () => sheetOn(true);
+$('#sheetX').onclick = () => sheetOn(false);
+sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sheetOn(false)));
+
+/* ---------- logo tilt (mouse) ---------- */
+const tilt = $('#tilt');
+if (fine && !calm) addEventListener('mousemove', e => {
+  if (scrollY > innerHeight) return;
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  tilt.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
+});
+
+/* ---------- service photo follows the cursor ---------- */
+const fl = $('#float'), flImg = fl.querySelector('img');
+if (fine) {
+  let fx = 0, fy = 0, tx = 0, ty = 0;
+  document.querySelectorAll('#svcList li').forEach(li => {
+    li.addEventListener('mouseenter', () => { flImg.src = li.dataset.p; fl.classList.add('on'); });
+    li.addEventListener('mouseleave', () => fl.classList.remove('on'));
+  });
+  addEventListener('mousemove', e => { tx = e.clientX + 170; ty = e.clientY; });
+  (function loop() { fx += (tx - fx) * .16; fy += (ty - fy) * .16; fl.style.left = fx + 'px'; fl.style.top = fy + 'px'; requestAnimationFrame(loop); })();
+}
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.rv, .card').forEach(x => io.observe(x));
+
+/* ---------- scroll: hero logo, header colour, word reveal, parallax ---------- */
+const hero = $('#top'), hlogo = $('#hlogo'), hd = $('#hd');
+const themed = [...document.querySelectorAll('[data-theme]')];
+const words = [...document.querySelectorAll('.words')].map(h => ({ h, ws: [...h.querySelectorAll('.w')] }));
+const cards = [...document.querySelectorAll('.card[data-speed]')];
+let lastY = 0, ticking = false;
+function frame() {
+  ticking = false;
+  const y = scrollY, vh = innerHeight;
+  // giant logo shrinks and lifts away as you scroll through the hero
+  const p = Math.min(1, Math.max(0, y / Math.max(1, hero.offsetHeight - vh)));
+  if (!calm) {
+    hlogo.style.transform = `translateY(${-p * 10}vh) scale(${1 - .38 * p})`;
+  }
+  // header: light or dark to suit the section under it; tucks away while scrolling down
+  const under = themed.find(s => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
+  hd.classList.toggle('light', !!under && under.dataset.theme === 'light');
+  hd.classList.toggle('hide', y > lastY + 4 && y > vh * 1.2 && !sheet.classList.contains('on'));
+  if (y < lastY - 4 || y < vh) hd.classList.remove('hide');
+  lastY = y;
+  // statements light up word by word
+  words.forEach(({ h, ws }) => {
+    const r = h.getBoundingClientRect();
+    const k = Math.min(1, Math.max(0, (vh * .88 - r.top) / (vh * .5 + r.height * .4)));
+    const n = calm ? ws.length : Math.round(k * ws.length);
+    ws.forEach((w, i) => w.classList.toggle('on', i < n));
+  });
+  // photos drift at slightly different speeds
+  if (!calm && innerWidth > 700) cards.forEach(c => {
+    const r = c.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) return;
+    c.style.transform = `translateY(${((r.top + r.height / 2) - vh / 2) * -parseFloat(c.dataset.speed)}px)`;
+  });
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+addEventListener('resize', frame);
+frame();
+</script>
+</body>
+</html>
