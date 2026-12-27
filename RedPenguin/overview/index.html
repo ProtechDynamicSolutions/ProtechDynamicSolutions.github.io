@@ -6,7 +6,7 @@
 <body><main><form id="f" hidden><img src="../2/logo-xl-light.png" alt="Red Penguin"><label for="k">Access code</label><input id="k" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="b">Open</button><p id="m" role="status"></p></form><p id="w" hidden>Opening</p></main>
 <script>(async () => {
 const $ = i => document.getElementById(i), enc = new TextEncoder(), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const SALT = un('CjVkVSfy6ceQsOJhoDlvOw=='), FILE = 'sealed.bin?v=372ec963b9', NAME = 'overview';
+const SALT = un('CjVkVSfy6ceQsOJhoDlvOw=='), FILE = 'sealed.bin?v=04c15aa4ea', NAME = 'overview';
 const show = t => { $('w').hidden = true; $('f').hidden = false; $('m').textContent = t || ''; $('b').disabled = false; $('b').textContent = 'Open'; $('k').focus(); };
 if (!window.crypto || !crypto.subtle || typeof DecompressionStream === 'undefined') { show('This needs an up to date Chrome, Edge, Firefox or Safari.'); $('b').disabled = true; return; }
 // the key is kept in the browser in a form that scripts can use but not read out
