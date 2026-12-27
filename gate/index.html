@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gate</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10231c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gate">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="gate.css">
+</head>
+<body data-state="idle">
+<button id="go" type="button" disabled>
+  <svg viewBox="0 0 100 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+    <path d="M6 6v54M94 6v54"/>
+    <g class="leaf left"><path d="M19 16v40M31 16v40M43 16v40M19 26h24M19 47h24"/></g>
+    <g class="leaf right"><path d="M57 16v40M69 16v40M81 16v40M57 26h24M57 47h24"/></g>
+  </svg>
+  <span id="label">Open gate</span>
+</button>
+<p id="say" role="status" aria-live="polite"></p>
+<button id="install" type="button" hidden>Put this on my phone</button>
+<p id="hint" hidden></p>
+<script src="gate.js"></script>
+</body>
+</html>

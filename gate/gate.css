@@ -1,0 +1,33 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: #10231c; color: #f3efe4; font: 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+  min-height: 100dvh; padding: 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); text-align: center;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+}
+#go {
+  width: min(74vw, 320px); aspect-ratio: 1; border-radius: 50%; border: 0; cursor: pointer;
+  background: #f2b33d; color: #10231c; font: inherit; font-size: 30px; font-weight: 700; line-height: 1.15;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  box-shadow: 0 0 0 12px #1c3a2f, 0 18px 40px #0008; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: transform .12s, background-color .25s;
+}
+#go:active { transform: scale(.96); }
+#go:focus-visible { outline: 4px solid #fff; outline-offset: 16px; }
+#go:disabled { cursor: default; transform: none; }
+svg { width: 44%; height: auto; overflow: visible; }
+.leaf { transition: transform .8s ease; }
+.left { transform-origin: 13px 0; }
+.right { transform-origin: 87px 0; }
+[data-state="working"] .left, [data-state="working"] .right { animation: swing 1.4s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: scaleX(1); } to { transform: scaleX(.3); } }
+[data-state="opened"] .leaf, [data-state="already"] .leaf { transform: scaleX(.3); }
+[data-state="opened"] #go, [data-state="already"] #go { background: #7fcf9b; }
+[data-state="failed"] #go, [data-state="unsure"] #go { background: #f0896f; }
+[data-state="locked"] #go { background: #5b6b63; }
+#say { min-height: 3em; max-width: 22em; font-size: 20px; }
+#install { font: inherit; color: inherit; background: none; border: 1px solid #f3efe466; border-radius: 10px; padding: 12px 20px; cursor: pointer; }
+#hint { max-width: 22em; font-size: 16px; color: #c4cfc6; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .leaf, #go { animation: none !important; transition: none; } }
