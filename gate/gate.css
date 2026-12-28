@@ -24,6 +24,7 @@ svg { width: 44%; height: auto; overflow: visible; }
 @keyframes swing { from { transform: scaleX(1); } to { transform: scaleX(.3); } }
 [data-state="opened"] .leaf, [data-state="already"] .leaf { transform: scaleX(.3); }
 [data-state="opened"] #go, [data-state="already"] #go { background: #7fcf9b; }
+[data-state="soon"] #go { background: #f3efe4; }
 [data-state="failed"] #go, [data-state="unsure"] #go { background: #f0896f; }
 [data-state="locked"] #go { background: #5b6b63; }
 #say { min-height: 3em; max-width: 22em; font-size: 20px; }

@@ -3,13 +3,17 @@
    When it opens the gate by itself:
      #SECRET         the link, opened
      ?go             the home screen button, tapped (the secret is remembered on the phone)
+     coming back     the home screen button, tapped while the app was still in the background:
+                     phones show it again without loading it. Unlocking the phone with the app
+                     in front looks just the same, so this one counts down 2 seconds first.
    When it waits for a tap:
      #SECRET.setup   the setup link, so putting it on a phone doesn't open the gate
-     a reload, Back, or a tab the browser brings back by itself
+     in the browser, not the installed app: a reload, Back, or a tab brought back
+   By itself it never sends within 30 seconds of the last one: a second press shuts the gate.
    The part after # is never sent to the web site. */
 (() => {
   const PLACES = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
-  const LABEL = { idle: 'Open gate', working: 'Opening', opened: 'Open', already: 'Open', unsure: 'Check gate', failed: 'Try again', locked: 'Locked' };
+  const LABEL = { idle: 'Open gate', soon: 'Tap to stop', working: 'Opening', opened: 'Open', already: 'Open', unsure: 'Check gate', failed: 'Try again', locked: 'Locked' };
   const $ = id => document.getElementById(id), body = document.body;
   const enc = new TextEncoder(), dec = new TextDecoder();
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -25,6 +29,7 @@
   const again = how === 'reload' || how === 'back_forward' || document.wasDiscarded === true
     || (apple && !installed && store(session, 'gate-used') === '1');
   const auto = !!secret && !again && (icon || !!(link && !link[2]));
+  const back = !!secret && installed && !auto && !(link && link[2]);      // the phone brought the app back
   if (link) store(local, 'gate-secret', link[1]);
   // Take the secret out of the address bar. An iPhone's home screen button is a copy
   // of the address, with nothing remembered, so there it has to stay.
@@ -109,6 +114,7 @@
 
     const end = (state, text) => {
       if (over) return;
+      if (asked && state === 'failed') store(local, 'gate-told', '0');
       over = true; busy = false;
       clearTimeout(timer);
       lines.forEach(l => l.close());
@@ -130,7 +136,7 @@
         const m = await unlock(text);
         if (!m || over) return;
         if (m.t === 'ready' && m.id === id && !asked) {
-          asked = true;                       // whichever service answers first carries the one "open"
+          asked = true; store(local, 'gate-told', String(Date.now()));      // whichever service answers first carries the one "open"
           patience(15000);
           try { line.post(b.home, await lock({ t: 'open', id, ticket: m.ticket })); }
           catch (x) { end('unsure', "Couldn't tell if that got through. Check the gate before you press again."); }
@@ -143,11 +149,36 @@
     } catch (e) { end('failed', "This phone couldn't call home. The gate was not touched."); }
   }
 
-  $('go').addEventListener('click', () => { if (navigator.vibrate) navigator.vibrate(30); openGate(); });
+  // ------------------------------------------------ opening by itself
+  const justTold = () => Math.abs(Date.now() - (Number(store(local, 'gate-told')) || 0)) < 30000;
+  const openItself = () => justTold() ? show('already', 'It was only just opened, so nothing was sent.') : openGate();
+  let soon = 0;
+  const stopSoon = text => { clearInterval(soon); soon = 0; show('idle', text); };
+  function cameBack() {
+    if (busy || soon) return;
+    if (justTold()) return openItself();
+    let left = 2;
+    show('soon', 'Opening the gate in ' + left);
+    soon = setInterval(() => {
+      if (--left) return void ($('say').textContent = 'Opening the gate in ' + left);
+      clearInterval(soon); soon = 0;
+      openItself();
+    }, 1000);
+  }
+
+  $('go').addEventListener('click', () => {
+    if (navigator.vibrate) navigator.vibrate(30);
+    if (soon) stopSoon('Stopped. The gate was not touched.'); else openGate();
+  });
 
   if (!secret) return show('locked', 'Open your own gate link on this phone first.');
   show('idle');
-  if (auto) openGate();
+  if (auto) openItself();
+  else if (back && document.visibilityState === 'visible') cameBack();
+  if (installed) document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') cameBack();
+    else if (soon) stopSoon();
+  });
   // The link opened again in a tab that already has this page: the browser doesn't reload for that.
   addEventListener('hashchange', () => {
     if (location.hash !== '#' + secret) return location.hash ? location.reload() : undefined;
