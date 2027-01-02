@@ -6,7 +6,7 @@
 <body><main><form id="f" hidden><img src="../2/logo-xl-light.png" alt="Red Penguin"><label for="k">Access code</label><input id="k" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button id="b">Open</button><p id="m" role="status"></p></form><p id="w" hidden>Opening</p></main>
 <script>(async () => {
 const $ = i => document.getElementById(i), enc = new TextEncoder(), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const SALT = un('CjVkVSfy6ceQsOJhoDlvOw=='), FILE = 'sealed.bin?v=04c15aa4ea', NAME = 'overview';
+const SALT = un('CjVkVSfy6ceQsOJhoDlvOw=='), FILE = 'sealed.bin?v=7bb369e0d3', NAME = 'overview';
 const show = t => { $('w').hidden = true; $('f').hidden = false; $('m').textContent = t || ''; $('b').disabled = false; $('b').textContent = 'Open'; $('k').focus(); };
 if (!window.crypto || !crypto.subtle || typeof DecompressionStream === 'undefined') { show('This needs an up to date Chrome, Edge, Firefox or Safari.'); $('b').disabled = true; return; }
 // the key is kept in the browser in a form that scripts can use but not read out
@@ -21,7 +21,12 @@ async function open(key) {
   if (NAME === 'app') { try { localStorage.removeItem('rp-tools-v3'); const s = localStorage.getItem('rp-sealed'); if (s) saved = JSON.parse(new TextDecoder().decode(await dec(key, un(s), 'data'))); } catch { } }
   await db('readwrite', s => s.put(key, 'key'));
   window.RP = { key, saved, forget: () => db('readwrite', s => s.delete('key')) };
-  document.open(); document.write(html); document.close();
+  document.open();
+  // a link tapped while the page is already open only changes the # part, so load the page again
+  addEventListener('hashchange', e => { if (/[#&]k=/.test(location.hash)) { e.stopImmediatePropagation(); location.reload(); } });
+  // coming back to a tab left open: fetch the new version if there is one (not the app, where something may be half typed)
+  if (NAME === 'overview') document.addEventListener('visibilitychange', () => { if (!document.hidden) fetch(location.pathname, { cache: 'no-store' }).then(r => r.ok ? r.text() : FILE).then(t => { if (!t.includes(FILE)) location.reload(); }).catch(() => { }); });
+  document.write(html); document.close();
 }
 async function go(key, bad) { try { await open(key); return true; } catch (e) { show(e.message === 'net' ? 'It did not download. Check your signal and try again.' : bad); return false; } }
 $('f').addEventListener('submit', async e => { e.preventDefault(); const v = $('k').value.trim(); if (!v) return show('Type in the access code.'); $('b').disabled = true; $('b').textContent = 'Opening'; $('m').textContent = ''; await go(await derive(v), 'That code is not right.'); });
