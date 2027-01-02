@@ -61,7 +61,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- opening film: part of the page, scroll speeds it up ---------- */
 .film{position:relative;height:200svh;background:#e6e6e5}
-.pin{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%)}
+.film{--bar:0px}
+@supports (height:100lvh){.film{--bar:calc(100lvh - 100svh)}}
+.film.done{background:var(--ox)}
+.pin{position:sticky;top:0;height:calc(100svh + var(--bar));overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%)}
 .pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 @media (max-aspect-ratio:9/16){.pin video{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
@@ -71,10 +74,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .after .ph{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .after .ph.on{opacity:1}
 .after .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
-.after .ph.on img{animation:kb 9s linear forwards}
+.after .ph.on img{animation:kb 9s linear forwards;will-change:transform}
+.pin.off .ph img,.pin.off .hfoot .sc i::after{animation-play-state:paused}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
 .after .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,14,.55) 0%,rgba(20,12,14,0) 26%,rgba(20,12,14,0) 52%,rgba(20,12,14,.78) 100%)}
-.acap{position:absolute;left:var(--pad);right:var(--pad);bottom:max(118px,calc(env(safe-area-inset-bottom) + 100px));color:#fff;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.acap{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(max(118px,env(safe-area-inset-bottom) + 100px) + var(--bar));color:#fff;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .acap b{font-size:clamp(34px,5.4vw,84px);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;transition:opacity .5s}
 .acap span{font-size:clamp(16px,1.4vw,20px);opacity:.85;transition:opacity .5s}
 .acap.swap b,.acap.swap span{opacity:0}
@@ -82,7 +86,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pin.done .fbar{opacity:0}
 .fbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(20,12,14,.08);transition:opacity .6s}
 .fbar i{display:block;height:100%;width:0;background:var(--red)}
-.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:max(66px,calc(env(safe-area-inset-bottom) + 50px));display:flex;justify-content:space-between;align-items:end;gap:20px;color:var(--mute)}
+.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(max(66px,env(safe-area-inset-bottom) + 50px) + var(--bar));display:flex;justify-content:space-between;align-items:end;gap:20px;color:var(--mute)}
 .hfoot .sc{display:flex;align-items:center;gap:10px}
 .hfoot .sc i{width:1.5px;height:34px;background:currentColor;position:relative;overflow:hidden}
 .hfoot .sc i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--red);animation:drip 1.8s infinite}
@@ -389,7 +393,7 @@ document.querySelectorAll('.words').forEach(h => {
 /* ---------- opening film: plays by itself, scrolling down speeds it up ---------- */
 const iv = $('#iv'), ivBar = $('#ivBar');
 iv.muted = true;                                   // never any sound
-let boost = 0, rate = 1;
+let rate = 1;
 const tryPlay = () => { if (iv.paused && !iv.ended) { const p = iv.play(); if (p && p.catch) p.catch(() => {}); } };
 if (!calm) tryPlay();
 // phones in low-power mode refuse autoplay: start on the first touch or scroll instead
@@ -397,36 +401,39 @@ if (!calm) tryPlay();
 /* after the film: full-screen event photos, slowly zooming, changing every 5.5 s */
 const pin = $('#top .pin'), phs = [...document.querySelectorAll('#after .ph')], acap = $('#acap');
 let phI = -1, phT = null, phLoaded = false;
-const loadPhotos = () => { if (phLoaded) return; phLoaded = true; phs.forEach(p => { p.querySelector('img').src = p.dataset.src; }); };
-function showPhoto(n) {
+const ready = n => { const p = phs[(n + phs.length) % phs.length], im = p.querySelector('img'); if (!im.getAttribute('src')) im.src = p.dataset.src; return im.decode().catch(() => {}); };
+const loadPhotos = () => { if (phLoaded) return; phLoaded = true; ready(0); };
+async function showPhoto(n) {
+  await ready(n);
   phI = (n + phs.length) % phs.length;
   phs.forEach((p, i) => p.classList.toggle('on', i === phI));
-  acap.classList.add('swap');
+  acap.classList.add('swap'); setTimeout(() => ready(phI + 1), 2500);
   setTimeout(() => { acap.querySelector('b').textContent = phs[phI].dataset.v; acap.querySelector('span').textContent = phs[phI].dataset.e; acap.classList.remove('swap'); }, 450);
 }
 function afterFilm() {
   loadPhotos();
-  pin.classList.add('done'); $('#top').dataset.theme = 'dark';
-  showPhoto(0); clearInterval(phT); phT = setInterval(() => showPhoto(phI + 1), 5500);
+  pin.classList.add('done'); pin.parentElement.classList.add('done'); $('#top').dataset.theme = 'dark';
+  showPhoto(0); clearInterval(phT); phT = setInterval(() => { if (!document.hidden && !away) showPhoto(phI + 1); }, 5500);
   // release the finished film so it stops using the processor
   iv.pause(); iv.removeAttribute('src'); iv.load(); iv.pause();
   frame();
 }
+// nothing up here needs to run once it has scrolled out of sight
+let away = false;
+new IntersectionObserver(es => { away = !es[es.length - 1].isIntersecting; pin.classList.toggle('off', away); if (pin.classList.contains('done')) return; if (away) iv.pause(); else if (!calm) tryPlay(); }).observe(pin);
 iv.addEventListener('timeupdate', () => {
   ivBar.style.width = (iv.currentTime / (iv.duration || 10) * 100) + '%';
   if (iv.currentTime > 4) loadPhotos();           // fetch the photos while the film is still playing
 });
 iv.addEventListener('ended', () => { ivBar.style.width = '100%'; setTimeout(afterFilm, 700); });
 if (calm) setTimeout(afterFilm, 0);               // reduced motion: skip the film, show the photos
-(function speed() {
-  boost *= .93;                                    // eases back to normal speed when scrolling stops
-  const want = Math.min(8, 1 + boost);
-  if (Math.abs(want - rate) > .04) { rate = want; try { iv.playbackRate = rate; } catch (e) {} }
-  requestAnimationFrame(speed);
-})();
+// one change up when scrolling starts and one back when it stops: changing it every frame makes phones stutter
+let slow = 0;
+const setRate = r => { if (r !== rate) { rate = r; try { iv.playbackRate = r; } catch (e) {} } };
+const hurry = () => { setRate(3); clearTimeout(slow); slow = setTimeout(() => setRate(1), 450); };
 $('#replay').onclick = () => {
   scrollTo({ top: 0 });
-  clearInterval(phT); pin.classList.remove('done'); film.dataset.theme = 'light';
+  clearInterval(phT); pin.classList.remove('done'); film.classList.remove('done'); film.dataset.theme = 'light';
   if (!iv.getAttribute('src')) { iv.src = 'intro.mp4'; iv.load(); }
   iv.currentTime = 0; tryPlay();
 };
@@ -465,7 +472,7 @@ function frame() {
   const y = scrollY, vh = innerHeight;
   // scrolling down through the film makes it play faster
   const dy = y - lastY;
-  if (dy > 0 && y < film.offsetHeight) { boost = Math.min(7, boost + dy / 45); tryPlay(); }
+  if (dy > 0 && y < film.offsetHeight) { if (!pin.classList.contains('done')) hurry(); tryPlay(); }
   // header: light or dark to suit the section under it; tucks away while scrolling down
   const under = themed.find(s => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
   hd.classList.toggle('light', !!under && under.dataset.theme === 'light');
