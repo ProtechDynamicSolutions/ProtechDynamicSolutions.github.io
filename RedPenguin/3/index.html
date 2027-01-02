@@ -79,12 +79,10 @@ h2{font-size:clamp(40px,7.4vw,112px)}
 .drawer a:hover{color:var(--red)}
 .drawer .mono{margin-top:auto;color:var(--mute);line-height:2}
 
-/* ---------- opening film: part of the page, scroll speeds it up ---------- */
-.film{position:relative;height:200svh;background:#e6e6e5}
-.film{--bar:0px}
-@supports (height:100lvh){.film{--bar:calc(100lvh - 100svh)}}
+/* ---------- opening film: one screen tall, scrolls away with the page ---------- */
+.film{position:relative;background:#e6e6e5}
 .film.done{background:var(--ink)}
-.pin{position:sticky;top:0;height:calc(100svh + var(--bar));overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%)}
+.pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 46%,#eeeeed 0%,#e8e8e7 55%,#e2e2e1 100%)}
 .pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 @media (max-aspect-ratio:9/16){.pin video{object-fit:cover;-webkit-mask-image:none;mask-image:none}}
@@ -98,19 +96,20 @@ h2{font-size:clamp(40px,7.4vw,112px)}
 .pin.off .ph img,.pin.off .hfoot .sc i::after{animation-play-state:paused}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
 .after .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 26%,rgba(11,11,12,0) 52%,rgba(11,11,12,.78) 100%)}
-.acap{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(max(118px,env(safe-area-inset-bottom) + 100px) + var(--bar));color:#fff;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.acap{position:absolute;left:var(--pad);right:var(--pad);bottom:max(118px,env(safe-area-inset-bottom) + 100px);color:#fff;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .acap b{font-size:clamp(34px,5.4vw,84px);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;transition:opacity .5s}
 .acap span{font-size:clamp(16px,1.4vw,20px);opacity:.85;transition:opacity .5s}
 .acap.swap b,.acap.swap span{opacity:0}
 .pin.done .hfoot{color:rgba(255,255,255,.78)}
 .pin.done .fbar{opacity:0}
+.pin.done video{visibility:hidden;transition:visibility 0s 1.4s}
 .fbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(11,11,12,.08);transition:opacity .6s}
 .fbar i{display:block;height:100%;width:0;background:var(--red)}
-.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(max(66px,env(safe-area-inset-bottom) + 50px) + var(--bar));display:flex;justify-content:space-between;align-items:end;gap:20px;color:rgba(11,11,12,.66)}
+.hfoot{position:absolute;left:var(--pad);right:var(--pad);bottom:max(66px,env(safe-area-inset-bottom) + 50px);display:flex;justify-content:space-between;align-items:end;gap:20px;color:rgba(11,11,12,.66)}
 .hfoot .sc{display:flex;align-items:center;gap:10px}
 .hfoot .sc i{width:1.5px;height:34px;background:currentColor;position:relative;overflow:hidden}
 .hfoot .sc i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--red);animation:drip 1.8s infinite}
-@keyframes drip{to{top:100%}}
+@keyframes drip{to{transform:translateY(350%)}}
 
 /* statement that lights up word by word */
 .st{padding:clamp(110px,15vw,210px) var(--pad) clamp(70px,9vw,130px);text-align:center}
@@ -357,7 +356,6 @@ footer .credit{display:inline-block;margin-top:6px;font-size:13px;text-decoratio
 @media (max-width:640px){
   body{font-size:16px}
   .hfoot .mid{display:none}
-  .film{height:175svh}
   .tabs{display:flex;width:100%}
   .tabs button{flex:1;padding:0 8px}
   .folders{gap:30px 14px}
@@ -690,10 +688,9 @@ document.querySelectorAll('.words').forEach(h => {
   walk(h);
 });
 
-/* ---------- opening film: plays by itself, scrolling down speeds it up ---------- */
+/* ---------- opening film: plays by itself ---------- */
 const iv = $('#iv'), ivBar = $('#ivBar');
 iv.muted = true;                                   // never any sound
-let rate = 1;
 const tryPlay = () => { if (iv.paused && !iv.ended) { const p = iv.play(); if (p && p.catch) p.catch(() => {}); } };
 if (!calm) tryPlay();
 // phones in low-power mode refuse autoplay: start on the first touch or scroll instead
@@ -701,6 +698,10 @@ if (!calm) tryPlay();
 /* after the film: full-screen event photos, slowly zooming, changing every 5.5 s */
 $('#after').insertAdjacentHTML('afterbegin', HERO.map(id => { const j = jobOf(id); return `<div class="ph" data-src="${pic(id, 'l')}" data-v="${esc(j.v || j.t)}" data-e="${j.v ? esc(j.t) : ''}"><img alt="${esc(nameOf(j))}"></div>`; }).join(''));
 const pin = $('#film .pin'), phs = [...document.querySelectorAll('#after .ph')], acap = $('#acap');
+// photos wait for a still page: loading or swapping one mid-scroll makes a phone catch
+let movedAt = -1e9; addEventListener('scroll', () => { movedAt = performance.now(); }, { passive: true });
+const moving = () => performance.now() - movedAt < 500;
+const nextReady = () => { if (moving() || away) setTimeout(nextReady, 700); else ready(phI + 1); };
 let phI = -1, phT = null, phLoaded = false;
 const ready = n => { const p = phs[(n + phs.length) % phs.length], im = p.querySelector('img'); if (!im.getAttribute('src')) im.src = innerWidth < 800 ? p.dataset.src.replace('-l.', '-m.') : p.dataset.src; return im.decode().catch(() => {}); };
 const loadPhotos = () => { if (phLoaded) return; phLoaded = true; ready(0); };
@@ -708,15 +709,14 @@ async function showPhoto(n) {
   await ready(n);
   phI = (n + phs.length) % phs.length;
   phs.forEach((p, i) => p.classList.toggle('on', i === phI));
-  acap.classList.add('swap'); setTimeout(() => ready(phI + 1), 2500);
+  acap.classList.add('swap'); setTimeout(nextReady, 2500);
   setTimeout(() => { acap.querySelector('b').textContent = phs[phI].dataset.v; acap.querySelector('span').textContent = phs[phI].dataset.e; acap.classList.remove('swap'); }, 450);
 }
 function afterFilm() {
   loadPhotos();
   pin.classList.add('done'); pin.parentElement.classList.add('done'); nav.classList.remove('lit');
-  showPhoto(0); clearInterval(phT); phT = setInterval(() => { if (!document.hidden && !away) showPhoto(phI + 1); }, 5500);
-  // release the finished film so it stops using the processor
-  iv.pause(); iv.removeAttribute('src'); iv.load(); iv.pause();
+  showPhoto(0); clearInterval(phT); phT = setInterval(() => { if (!document.hidden && !away && !moving()) showPhoto(phI + 1); }, 5500);
+  iv.pause();
   frame();
 }
 // nothing up here needs to run once it has scrolled out of sight
@@ -728,19 +728,14 @@ iv.addEventListener('timeupdate', () => {
 });
 iv.addEventListener('ended', () => { ivBar.style.width = '100%'; setTimeout(afterFilm, 700); });
 if (calm) setTimeout(afterFilm, 0);               // reduced motion: skip the film, show the photos
-// one change up when scrolling starts and one back when it stops: changing it every frame makes phones stutter
-let slow = 0;
-const setRate = r => { if (r !== rate) { rate = r; try { iv.playbackRate = r; } catch (e) {} } };
-const hurry = () => { setRate(3); clearTimeout(slow); slow = setTimeout(() => setRate(1), 450); };
-/* scroll: film speed and the word-by-word statement */
-const film = $('#film'), ws = [...document.querySelectorAll('#st1 .w')], stH = $('#st1');
-let lastY = 0, tick = false;
+/* scroll: the word-by-word statement */
+const ws = [...document.querySelectorAll('#st1 .w')], stH = $('#st1');
+let tick = false, lit = -1;
 function frame() {
   tick = false;
-  const y = scrollY, vh = innerHeight, dy = y - lastY; lastY = y;
-  if (dy > 0 && y < film.offsetHeight) { if (!pin.classList.contains('done')) hurry(); if (!pin.classList.contains('done')) tryPlay(); }
+  const vh = innerHeight;
   const r = stH.getBoundingClientRect(), k = Math.min(1, Math.max(0, (vh * .88 - r.top) / (vh * .5 + r.height * .4)));
-  const n = calm ? ws.length : Math.round(k * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < n));
+  const n = calm ? ws.length : Math.round(k * ws.length); if (n !== lit) { lit = n; ws.forEach((w, i) => w.classList.toggle('on', i < n)); }
 }
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true }); addEventListener('resize', frame); frame();
 
